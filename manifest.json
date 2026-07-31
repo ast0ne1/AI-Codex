@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "AI Codex",
+  "version": "0.2.0",
+  "description": "Curate, organize, and reuse prompts and skills from your internal library.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "contextMenus",
+    "clipboardRead",
+    "clipboardWrite",
+    "scripting",
+    "activeTab",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*.sharepoint.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "side_panel": {
+    "default_path": "prompt-form.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.sharepoint.com/*"],
+      "js": ["content.bundle.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "open-prompt-list": {
+      "suggested_key": { "default": "Ctrl+Shift+P", "mac": "Command+Shift+P" },
+      "description": "Open prompt list (popup)"
+    },
+    "insert-preset-1": {
+      "suggested_key": { "default": "Ctrl+Shift+1", "mac": "Command+Shift+1" },
+      "description": "Insert prompt assigned to slot 1"
+    },
+    "insert-preset-2": {
+      "suggested_key": { "default": "Ctrl+Shift+2", "mac": "Command+Shift+2" },
+      "description": "Insert prompt assigned to slot 2"
+    },
+    "insert-preset-3": {
+      "suggested_key": { "default": "Ctrl+Shift+3", "mac": "Command+Shift+3" },
+      "description": "Insert prompt assigned to slot 3"
+    },
+    "insert-preset-4": {
+      "description": "Insert prompt assigned to slot 4"
+    },
+    "quick-search": {
+      "description": "Quick access to prompt list (e.g. Alt+P)"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon32.png",
+        "icons/icon32_dm.png",
+        "icons/icon48.png",
+        "icons/icon48_dm.png",
+        "icons/preset2-light.svg",
+        "icons/preset2-dark.svg",
+        "icons/preset3-light.svg",
+        "icons/preset3-dark.svg"
+      ],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ]
+}

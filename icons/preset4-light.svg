@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+  <!-- Lightning bolt on black - light theme (cyan) -->
+  <rect width="32" height="32" fill="#0a0a0a"/>
+  <path d="M18 2L10 14h6l-4 14 12-10h-6L22 2z" fill="#00d4ff" stroke="#00d4ff" stroke-width="0.5" stroke-linejoin="round"/>
+</svg>

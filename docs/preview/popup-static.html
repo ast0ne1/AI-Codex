@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=400, initial-scale=1" />
+  <title>AI Codex</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <span class="header-logo-wrap">
+      <img src="icons/icon48.png" alt="" class="header-logo header-logo-light" width="28" height="28" />
+      <img src="icons/icon48_dm.png" alt="" class="header-logo header-logo-dark" width="28" height="28" />
+    </span>
+    <h1 class="title">AI Codex</h1>
+    <div class="header-actions">
+      <button type="button" id="btn-favourites" class="btn btn-ghost btn-icon-only btn-favourites" aria-label="Show favourites" title="Favourites">
+        <svg class="btn-favourites-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+      <button type="button" id="btn-add" class="btn btn-add" aria-label="Add" title="Add">+ Add</button>
+      <button type="button" id="btn-settings" class="btn btn-ghost btn-settings-icon" aria-label="Settings" title="Open extension settings">
+        <svg class="settings-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input type="search" id="search" class="search" placeholder="Search by title or content…" aria-label="Search prompts" title="Search by title, description or content" />
+  </div>
+  <div class="tag-filter-wrap" id="tag-filter-wrap">
+    <label for="tag-filter" class="tag-filter-label">Filter by tag</label>
+    <select id="tag-filter" class="tag-filter" aria-label="Filter by tag" title="Filter list by tag">
+      <option value="">All prompts</option>
+      <!-- Tag options filled by JS -->
+    </select>
+  </div>
+
+  <main id="main" class="main">
+    <div id="list-wrap" class="list-wrap">
+      <div id="list-container" class="list-container" role="list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No prompts yet.</p>
+        <p class="empty-hint">Favorite prompts on SharePoint or add your own.</p>
+        <button type="button" id="btn-add-empty" class="btn btn-primary">Add your first item</button>
+      </div>
+      <div id="no-results" class="no-results" hidden>
+        <p>No matches for "<span id="no-results-query"></span>".</p>
+      </div>
+    </div>
+    <div id="detail-view" class="detail-view" hidden>
+      <div class="detail-header">
+        <button type="button" id="detail-back" class="btn btn-ghost btn-back" aria-label="Back to list" title="Back to list">← Back</button>
+      </div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <div id="detail-meta" class="detail-meta">
+        <div id="detail-description-wrap" class="detail-field-wrap" hidden>
+          <span class="detail-field-label">Description</span>
+          <p id="detail-description" class="detail-field-value"></p>
+        </div>
+        <div id="detail-tags-wrap" class="detail-field-wrap" hidden>
+          <span class="detail-field-label">Tags</span>
+          <div id="detail-tags" class="detail-tags"></div>
+        </div>
+      </div>
+      <div id="detail-content-wrap" class="detail-field-wrap">
+        <span id="detail-content-label" class="detail-field-label">Prompt</span>
+        <div id="detail-content" class="detail-content" role="document"></div>
+      </div>
+      <div class="detail-actions">
+        <button type="button" id="detail-copy" class="btn btn-icon btn-primary" title="Copy prompt to clipboard" aria-label="Copy">
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button type="button" id="detail-edit" class="btn btn-icon btn-ghost" title="Edit this prompt" aria-label="Edit">
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="popup-footer">
+    <div class="footer-view-dots" role="tablist" aria-label="Switch between prompts and skills">
+      <button type="button" id="view-dot-prompts" class="footer-view-dot is-active" role="tab" aria-selected="true" aria-label="Show prompts" title="Prompts"></button>
+      <button type="button" id="view-dot-skills" class="footer-view-dot" role="tab" aria-selected="false" aria-label="Show skills" title="Skills"></button>
+    </div>
+    <span class="footer-version" id="popup-version" aria-label="Extension version"></span>
+  </footer>
+
+  <!-- Confirm modal (delete one prompt) -->
+  <dialog id="modal-confirm" class="modal">
+    <div class="confirm-content">
+      <p id="confirm-message"></p>
+      <div class="form-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-ghost" title="Cancel">Cancel</button>
+        <button type="button" id="confirm-ok" class="btn btn-danger" title="Confirm deletion">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+(function () {
+  var PROMPTS = "<div class=\"prompt-card\" role=\"listitem\">\n  <p class=\"card-title\">Weekly status email</p>\n  <div class=\"card-description-row\">\n    <p class=\"card-description\">Template for team updates</p>\n    <div class=\"card-tags\"><span class=\"tag-pill\" style=\"background:#1976d2;color:#fff\">work</span></div>\n  </div>\n  <p class=\"card-preview\">Write a concise weekly update covering {{focusArea}} and blockers…</p>\n  <div class=\"card-actions\">\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-favourite\" title=\"Favourite\">★</button>\n    <button type=\"button\" class=\"btn btn-icon btn-primary btn-copy\" title=\"Copy\">⎘</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-edit\" title=\"Edit\">✎</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-delete\" title=\"Remove\">×</button>\n  </div>\n</div>\n<div class=\"prompt-card\" role=\"listitem\">\n  <p class=\"card-title\">Code review checklist</p>\n  <div class=\"card-description-row\">\n    <p class=\"card-description\"></p>\n    <div class=\"card-tags\"></div>\n  </div>\n  <p class=\"card-preview\">Review for security, tests, and naming…</p>\n  <div class=\"card-actions\">\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-favourite is-favourite\" title=\"Favourite\">★</button>\n    <button type=\"button\" class=\"btn btn-icon btn-primary btn-copy\" title=\"Copy\">⎘</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-edit\" title=\"Edit\">✎</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-delete\" title=\"Remove\">×</button>\n  </div>\n</div>";
+  var SKILLS = "<div class=\"prompt-card\" role=\"listitem\">\n  <p class=\"card-title\">Brand voice</p>\n  <div class=\"card-description-row\">\n    <p class=\"card-description\">Short style guide</p>\n    <div class=\"card-tags\"><span class=\"tag-pill\" style=\"background:#2e7d32;color:#fff\">brand</span></div>\n  </div>\n  <p class=\"card-preview\">Use clear, confident language. Avoid jargon unless…</p>\n  <div class=\"card-actions\">\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-favourite\" title=\"Favourite\">★</button>\n    <button type=\"button\" class=\"btn btn-icon btn-primary btn-copy-skill\" title=\"Copy\">⎘</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-edit-skill\" title=\"Edit\">✎</button>\n    <button type=\"button\" class=\"btn btn-icon btn-ghost btn-delete-skill\" title=\"Remove\">×</button>\n  </div>\n</div>";
+  var list = document.getElementById('list-container');
+  var search = document.getElementById('search');
+  var dotP = document.getElementById('view-dot-prompts');
+  var dotS = document.getElementById('view-dot-skills');
+  var ver = document.getElementById('popup-version');
+  if (ver) ver.textContent = '0.2.0';
+  function setView(skills) {
+    list.innerHTML = skills ? SKILLS : PROMPTS;
+    list.classList.toggle('view-card', true);
+    list.classList.toggle('view-card-grid', false);
+    list.classList.toggle('view-list', false);
+    dotP.classList.toggle('is-active', !skills);
+    dotS.classList.toggle('is-active', !!skills);
+    dotP.setAttribute('aria-selected', skills ? 'false' : 'true');
+    dotS.setAttribute('aria-selected', skills ? 'true' : 'false');
+    if (search) {
+      search.placeholder = skills ? 'Search skills…' : 'Search by title or content…';
+      search.setAttribute('aria-label', skills ? 'Search skills' : 'Search prompts');
+    }
+  }
+  var params = new URLSearchParams(location.search);
+  setView(params.get('view') === 'skills');
+  dotP.addEventListener('click', function () { setView(false); });
+  dotS.addEventListener('click', function () { setView(true); });
+})();
+</script>
+</body>
+</html>

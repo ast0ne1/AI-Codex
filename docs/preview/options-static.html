@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Codex – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <span class="header-logo-wrap">
+        <img src="icons/icon48.png" alt="" class="header-logo header-logo-light" width="40" height="40" />
+        <img src="icons/icon48_dm.png" alt="" class="header-logo header-logo-dark" width="40" height="40" />
+      </span>
+      <div class="header-text">
+        <h1 class="title" id="options-page-title">AI Codex</h1>
+        <p class="subtitle">Settings</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Settings sections">
+      <button type="button" class="tab tab-with-icon active" role="tab" id="tab-display" aria-selected="true"
+        aria-controls="panel-display" data-panel="panel-display" title="Theme, popup and floating menu display">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg></span>
+        <span class="tab-label">Display</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-prompt" aria-selected="false"
+        aria-controls="panel-prompt" data-panel="panel-prompt" title="Add, edit, export and import prompts">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg></span>
+        <span class="tab-label">Prompt Management</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-skills" aria-selected="false"
+        aria-controls="panel-skills" data-panel="panel-skills" title="Add, edit, and manage reusable skills">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v6" />
+            <path d="M9 6h6" />
+            <rect x="4" y="10" width="16" height="10" rx="2" />
+            <path d="M7 15h10" />
+            <path d="M7 19h6" />
+          </svg></span>
+        <span class="tab-label">Skills Management</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-tags" aria-selected="false"
+        aria-controls="panel-tags" data-panel="panel-tags" title="Create, rename and manage tags">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+            <line x1="7" y1="7" x2="7.01" y2="7" />
+          </svg></span>
+        <span class="tab-label">Tag Management</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-providers" aria-selected="false"
+        aria-controls="panel-providers" data-panel="panel-providers"
+        title="Chat providers for Use here and floating menu">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4" />
+            <path d="m4.93 4.93 2.83 2.83" />
+            <path d="M2 12h4" />
+            <path d="m4.93 19.07 2.83-2.83" />
+            <path d="M12 18v4" />
+            <path d="m17.07 19.07-2.83-2.83" />
+            <path d="M18 12h4" />
+            <path d="m19.07 4.93-2.83 2.83" />
+            <circle cx="12" cy="12" r="4" />
+          </svg></span>
+        <span class="tab-label">Providers</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-sharepoint" aria-selected="false"
+        aria-controls="panel-sharepoint" data-panel="panel-sharepoint"
+        title="SharePoint list URLs and column mapping (SharePoint Lists)">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg></span>
+        <span class="tab-label">SharePoint Lists</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-shortcuts" aria-selected="false"
+        aria-controls="panel-shortcuts" data-panel="panel-shortcuts" title="Keyboard shortcuts">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3" />
+            <path d="M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3" />
+            <path d="M6 21V9" />
+            <path d="M10 21V9" />
+            <path d="M14 21V9" />
+            <path d="M18 21V9" />
+          </svg></span>
+        <span class="tab-label">Shortcuts</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-backup" aria-selected="false"
+        aria-controls="panel-backup" data-panel="panel-backup" title="Export or restore full backup">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg></span>
+        <span class="tab-label">System Backup</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-faq" aria-selected="false"
+        aria-controls="panel-faq" data-panel="panel-faq" title="FAQ and user guide">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg></span>
+        <span class="tab-label">FAQ</span>
+      </button>
+      <button type="button" class="tab tab-with-icon" role="tab" id="tab-about" aria-selected="false"
+        aria-controls="panel-about" data-panel="panel-about" title="About this extension">
+        <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg></span>
+        <span class="tab-label">About</span>
+      </button>
+    </nav>
+
+    <main class="main">
+      <!-- Prompt Management -->
+      <section id="panel-prompt" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-prompt">
+        <div class="prompt-mgmt-hero">
+          <div class="prompt-mgmt-hero-text">
+            <p class="prompt-mgmt-subtitle">Store and manage your favorite prompts</p>
+          </div>
+          <div class="prompt-mgmt-hero-actions">
+            <a id="link-add-prompt" href="#" class="btn btn-pm-primary btn-with-icon" aria-label="Add prompt"
+              title="Add a new prompt to your library">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg></span>
+              Add prompt
+            </a>
+            <button type="button" id="btn-export" class="btn btn-pm-primary btn-with-icon" aria-label="Export prompts"
+              title="Choose prompts to export as JSON">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></span>
+              Export
+            </button>
+            <button type="button" id="btn-prompt-import" class="btn btn-pm-primary btn-with-icon"
+              title="Import prompts from a local file or web spreadsheet">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
+              Import
+            </button>
+            <input type="file" id="input-import" accept=".json,application/json,.csv,text/csv" hidden />
+          </div>
+        </div>
+
+        <div class="section prompt-mgmt-toolbar">
+          <div class="prompt-mgmt-subtabs" role="tablist" aria-label="Prompt list filter">
+            <button type="button" class="btn btn-subtab active" id="pm-filter-all" data-filter="all" role="tab"
+              aria-selected="true" title="Show all prompts">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg></span>
+              All prompts
+            </button>
+            <button type="button" class="btn btn-subtab" id="pm-filter-favourites" data-filter="favourites" role="tab"
+              aria-selected="false" title="Show only favourited prompts">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              Favourites
+            </button>
+            <button type="button" class="btn btn-subtab" id="pm-filter-version-history" data-filter="version-history"
+              role="tab" aria-selected="false" title="View version history for each prompt">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg></span>
+              Version history
+            </button>
+
+          </div>
+          <div class="prompt-mgmt-search-row">
+            <span class="prompt-mgmt-search-wrap">
+              <span class="prompt-mgmt-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg></span>
+              <input type="search" id="prompt-mgmt-search" class="input prompt-mgmt-search-input"
+                placeholder="Search prompts by title, description, tag, or content..." aria-label="Search prompts"
+                title="Search by title, description, tag or content" autocomplete="off" />
+            </span>
+            <div class="prompt-mgmt-view-row">
+              <span class="prompt-mgmt-view-label">View</span>
+              <div class="prompt-mgmt-view-toggle" role="group" aria-label="List or card view">
+                <button type="button" id="pm-view-list" class="btn btn-view" aria-label="List view" title="List">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                </button>
+                <button type="button" id="pm-view-card" class="btn btn-view active" aria-label="Card view" title="Card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                  </svg>
+                </button>
+                <button type="button" id="pm-view-card-grid" class="btn btn-view" aria-label="Grid view"
+                  title="2 columns">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="import-status" class="hint status-inline" aria-live="polite" style="margin: 12px 0 0 0;"></p>
+        </div>
+
+        <div class="section prompt-mgmt-list-section">
+          <div id="prompt-mgmt-list" class="prompt-mgmt-list" role="list"></div>
+          <p id="prompt-mgmt-empty" class="hint prompt-mgmt-empty" hidden>No prompts yet. Add one or import.</p>
+        </div>
+
+
+        <div class="section prompt-mgmt-danger">
+          <button type="button" id="btn-clear-all" class="btn btn-ghost btn-danger btn-with-icon"
+            aria-label="Clear all prompts" title="Clear all prompts">
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg></span>
+            Clear all prompts
+          </button>
+        </div>
+
+        <dialog id="modal-clear-all" class="modal-clear-all" aria-labelledby="modal-clear-all-title"
+          aria-describedby="modal-clear-all-desc">
+          <div class="modal-clear-all-content">
+            <h2 id="modal-clear-all-title" class="section-title">Clear all prompts</h2>
+            <p id="modal-clear-all-desc" class="hint">This cannot be undone.</p>
+            <p id="modal-clear-all-message" class="modal-clear-all-message"></p>
+            <div id="modal-clear-all-step2" class="modal-clear-all-step2" hidden>
+              <label class="label" for="modal-clear-all-input">Type <strong>clear</strong> to confirm</label>
+              <input type="text" id="modal-clear-all-input" class="input" placeholder="clear" autocomplete="off" />
+            </div>
+            <div class="modal-clear-all-actions">
+              <button type="button" id="modal-clear-all-cancel" class="btn btn-ghost"
+                title="Close without clearing">Cancel</button>
+              <button type="button" id="modal-clear-all-confirm" class="btn btn-danger"
+                title="Confirm and clear">Confirm</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-prompt-import-source" class="modal-prompt-import-source"
+          aria-labelledby="modal-prompt-import-source-title">
+          <div class="modal-prompt-import-source-content">
+            <h2 id="modal-prompt-import-source-title" class="section-title">Import prompts</h2>
+            <p class="hint">Choose a local file (JSON or CSV) or load a spreadsheet from the web (XLSX).</p>
+            <div class="modal-prompt-import-source-actions">
+              <button type="button" id="btn-import-local-file" class="btn btn-pm-primary prompt-import-source-btn">Local
+                file (JSON or CSV)</button>
+              <button type="button" id="btn-import-web-xlsx" class="btn btn-ghost prompt-import-source-btn">Web
+                spreadsheet (XLSX)</button>
+              <button type="button" id="modal-prompt-import-source-cancel" class="btn btn-ghost prompt-import-source-btn">Cancel</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-web-xlsx-import" class="modal-web-xlsx-import" aria-labelledby="modal-web-xlsx-import-title">
+          <div class="modal-web-xlsx-import-content">
+            <h2 id="modal-web-xlsx-import-title" class="section-title">Import from web spreadsheet</h2>
+            <p class="hint">Paste a SharePoint/OneDrive share link or a direct download URL. You must be <strong>signed
+              in</strong> to the same Microsoft account in this browser so the extension can download the file. Google
+              Sheets links are converted automatically. SharePoint “open in browser” links (<code>web=1</code>) are
+              retried as downloads; if loading still fails, use <strong>Download</strong> on the file and paste that
+              link. For other hosts, if the path ends in <code>.xlsx</code> but the URL has <code>?…</code> after it, we
+              try the file without that query string first (SharePoint/OneDrive URLs keep the full query).</p>
+            <label class="label" for="web-xlsx-url">Spreadsheet URL</label>
+            <input type="url" id="web-xlsx-url" class="input" inputmode="url" placeholder="https://…" autocomplete="off" />
+            <p id="web-xlsx-error" class="hint web-xlsx-error" hidden></p>
+            <div class="modal-web-xlsx-import-actions">
+              <button type="button" id="modal-web-xlsx-back" class="btn btn-ghost">Back</button>
+              <button type="button" id="modal-web-xlsx-cancel" class="btn btn-ghost">Cancel</button>
+              <button type="button" id="modal-web-xlsx-load" class="btn btn-primary">Load spreadsheet</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-import-conflicts" class="modal-import-conflicts" aria-labelledby="modal-import-conflicts-title">
+          <div class="modal-import-conflicts-content">
+            <h2 id="modal-import-conflicts-title" class="section-title">Review matching prompts</h2>
+            <p id="import-conflicts-summary" class="hint"></p>
+            <div id="import-conflicts-bulk-row" class="import-conflicts-bulk-row" hidden>
+              <label class="label" for="import-conflicts-bulk-action">Apply to all matches below</label>
+              <select id="import-conflicts-bulk-action" class="input import-conflicts-bulk-select">
+                <option value="overwrite">Overwrite existing</option>
+                <option value="skip">Skip (keep library as-is)</option>
+                <option value="add">Add as new prompt</option>
+              </select>
+            </div>
+            <div class="import-conflicts-table-wrap">
+              <table class="import-conflicts-table" aria-label="Import conflict resolutions">
+                <thead>
+                  <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="import-conflicts-tbody"></tbody>
+              </table>
+            </div>
+            <div class="modal-import-conflicts-actions">
+              <button type="button" id="modal-import-conflicts-cancel" class="btn btn-ghost">Cancel</button>
+              <button type="button" id="modal-import-conflicts-confirm" class="btn btn-primary">Import</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-csv-import" class="modal-csv-import" aria-labelledby="modal-csv-import-title">
+          <div class="modal-csv-import-content">
+            <h2 id="modal-csv-import-title" class="section-title">Import from CSV</h2>
+            <p id="csv-import-hint" class="hint">Map your CSV columns to prompt fields. Title and Prompt text are required.</p>
+            <div class="form-field csv-import-header-option">
+              <label class="checkbox-label" for="csv-import-use-first-row-as-header">
+                <input type="checkbox" id="csv-import-use-first-row-as-header" checked />
+                Use first row as header
+              </label>
+              <p class="hint hint-inline csv-import-first-row-header-hint">Column dropdowns always use the first row’s
+                cell text (empty cells show Column 1, …). When on, that row is not imported. When off, every row
+               —including the first—is imported.</p>
+            </div>
+            <div class="form-grid csv-column-map-grid">
+              <label class="label" for="csv-map-title">Title</label>
+              <select id="csv-map-title" class="input" aria-label="CSV column for title"></select>
+              <label class="label" for="csv-map-description">Description</label>
+              <select id="csv-map-description" class="input" aria-label="CSV column for description"></select>
+              <label class="label" for="csv-map-content">Prompt text</label>
+              <select id="csv-map-content" class="input" aria-label="CSV column for prompt content"></select>
+              <label class="label" for="csv-map-tags">Tags</label>
+              <select id="csv-map-tags" class="input" aria-label="CSV column for tags"></select>
+            </div>
+            <div id="csv-import-preview" class="csv-import-preview">
+              <p id="csv-import-count" class="hint"></p>
+              <details class="csv-import-example">
+                <summary>Example (first row)</summary>
+                <pre id="csv-import-example-text" class="csv-import-example-text"></pre>
+              </details>
+            </div>
+            <div class="modal-csv-import-actions">
+              <button type="button" id="modal-csv-import-cancel" class="btn btn-ghost">Cancel</button>
+              <button type="button" id="modal-csv-import-confirm" class="btn btn-primary">Import</button>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-edit-prompt" class="modal-edit-prompt" aria-labelledby="modal-edit-prompt-title">
+          <div class="modal-edit-prompt-content">
+            <h2 id="modal-edit-prompt-title" class="modal-edit-prompt-header">Edit prompt</h2>
+            <form id="form-edit-prompt" class="form-edit-prompt">
+              <input type="hidden" id="edit-prompt-id" />
+              <div class="modal-edit-prompt-body">
+                <div class="form-field">
+                  <label class="label" for="edit-prompt-title">Title</label>
+                  <input type="text" id="edit-prompt-title" class="input" required maxlength="500" />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="edit-prompt-description">Description</label>
+                  <textarea id="edit-prompt-description" class="input textarea" rows="2" maxlength="500"></textarea>
+                </div>
+                <div class="form-field">
+                  <span class="label">Tags</span>
+                  <p class="hint hint-inline">Click a tag to add or remove it from this prompt.</p>
+                  <div id="edit-prompt-tags-container" class="tag-selection-container" role="group" aria-label="Tags">
+                  </div>
+                  <div class="tag-selection-new">
+                    <input type="text" id="edit-prompt-tag-new" class="input input-inline" placeholder="New tag name"
+                      aria-label="New tag name" />
+                    <button type="button" id="edit-prompt-tag-add" class="btn btn-ghost btn-sm"
+                      title="Add this tag to the prompt">Add</button>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <span class="label">Skills</span>
+                  <p class="hint hint-inline">Attach one or more skills to include with this prompt when copying or using it.</p>
+                  <div id="edit-prompt-skills-container" class="tag-selection-container" role="group" aria-label="Skills">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <div class="label-row label-row-with-action">
+                    <label class="label" for="edit-prompt-content">Prompt text</label>
+                    <button type="button" id="edit-prompt-insert-variable" class="btn btn-ghost btn-sm btn-with-icon edit-prompt-insert-variable-btn" title="Wrap selection with {{ }} or insert {{variableName}} at cursor" aria-label="Insert variable placeholder">
+                      <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+                      Insert variable
+                    </button>
+                  </div>
+                  <p id="edit-prompt-variable-hint" class="hint hint-inline edit-prompt-variable-hint">Use <code>{{variableName}}</code> for placeholders filled when inserting this prompt. How values are collected (popup vs auto-focus) is set under <strong>Display → Advanced → Variable Usage</strong>.</p>
+                  <textarea id="edit-prompt-content" class="input textarea textarea-content" required
+                    rows="10" placeholder="Paste or type prompt content… Use {{variableName}} for placeholders filled when inserting."></textarea>
+                </div>
+              </div>
+              <div class="modal-edit-actions">
+                <div class="modal-edit-actions-left">
+                  <button type="button" id="edit-prompt-cancel" class="btn btn-ghost"
+                    title="Close without saving">Cancel</button>
+                  <button type="button" id="edit-prompt-delete" class="btn btn-ghost btn-danger"
+                    title="Delete this prompt">Delete</button>
+                </div>
+                <button type="submit" id="edit-prompt-save" class="btn btn-primary" title="Save changes">Save</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- Skills Management -->
+      <section id="panel-skills" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-skills">
+        <div class="prompt-mgmt-hero">
+          <div class="prompt-mgmt-hero-text">
+            <p class="prompt-mgmt-subtitle">Store reusable skills and attach them to prompts when needed</p>
+          </div>
+          <div class="prompt-mgmt-hero-actions">
+            <button type="button" id="btn-add-skill" class="btn btn-pm-primary btn-with-icon" aria-label="Add skill"
+              title="Add a new skill to your library">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg></span>
+              Add skill
+            </button>
+            <button type="button" id="btn-export-skills" class="btn btn-pm-primary btn-with-icon"
+              title="Choose skills to export to a single Skills.md file">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></span>
+              Export skills
+            </button>
+            <label class="btn btn-pm-primary btn-with-icon" style="margin: 0; cursor: pointer;"
+              title="Import a markdown skill file">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
+              Import skills
+              <input type="file" id="input-skill-import" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="section prompt-mgmt-toolbar">
+          <div class="prompt-mgmt-subtabs" role="tablist" aria-label="Skills list filter">
+            <button type="button" class="btn btn-subtab active" id="skill-filter-all" data-filter="all" role="tab"
+              aria-selected="true" title="Show all skills">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg></span>
+              All skills
+            </button>
+            <button type="button" class="btn btn-subtab" id="skill-filter-favourites" data-filter="favourites"
+              role="tab" aria-selected="false" title="Show only favourited skills">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              Favourites
+            </button>
+            <button type="button" class="btn btn-subtab" id="skill-filter-version-history" data-filter="version-history"
+              role="tab" aria-selected="false" title="View version history for each skill">
+              <span class="subtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg></span>
+              Version history
+            </button>
+          </div>
+          <div class="prompt-mgmt-search-row">
+            <span class="prompt-mgmt-search-wrap">
+              <span class="prompt-mgmt-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg></span>
+              <input type="search" id="skill-mgmt-search" class="input prompt-mgmt-search-input"
+                placeholder="Search skills by title, description, tag, or content..." aria-label="Search skills"
+                title="Search by title, description, tag or content" autocomplete="off" />
+            </span>
+            <div class="prompt-mgmt-view-row">
+              <span class="prompt-mgmt-view-label">View</span>
+              <div class="prompt-mgmt-view-toggle" role="group" aria-label="List or card view">
+                <button type="button" id="skill-view-list" class="btn btn-view" aria-label="List view" title="List">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                </button>
+                <button type="button" id="skill-view-card" class="btn btn-view active" aria-label="Card view"
+                  title="Card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                  </svg>
+                </button>
+                <button type="button" id="skill-view-card-grid" class="btn btn-view" aria-label="Grid view"
+                  title="2 columns">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="skill-import-status" class="hint status-inline" aria-live="polite" style="margin: 12px 0 0 0;"></p>
+        </div>
+
+        <div class="section prompt-mgmt-list-section">
+          <div id="skill-mgmt-list" class="prompt-mgmt-list" role="list"></div>
+          <p id="skill-mgmt-empty" class="hint prompt-mgmt-empty" hidden>No skills yet. Add one or import a markdown file.</p>
+        </div>
+
+        <div class="section prompt-mgmt-danger">
+          <button type="button" id="btn-clear-all-skills" class="btn btn-ghost btn-danger btn-with-icon"
+            aria-label="Clear all skills" title="Clear all skills">
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg></span>
+            Clear all skills
+          </button>
+        </div>
+
+        <dialog id="modal-edit-skill" class="modal-edit-prompt" aria-labelledby="modal-edit-skill-title">
+          <div class="modal-edit-prompt-content">
+            <h2 id="modal-edit-skill-title" class="modal-edit-prompt-header">Edit skill</h2>
+            <form id="form-edit-skill" class="form-edit-prompt">
+              <input type="hidden" id="edit-skill-id" />
+              <div class="modal-edit-prompt-body">
+                <div class="form-field">
+                  <label class="label" for="edit-skill-title">Title</label>
+                  <input type="text" id="edit-skill-title" class="input" required maxlength="500" />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="edit-skill-description">Description</label>
+                  <textarea id="edit-skill-description" class="input textarea" rows="2" maxlength="500"></textarea>
+                </div>
+                <div class="form-field">
+                  <span class="label">Tags</span>
+                  <p class="hint hint-inline">Click a tag to add or remove it from this skill.</p>
+                  <div id="edit-skill-tags-container" class="tag-selection-container" role="group" aria-label="Skill tags">
+                  </div>
+                  <div class="tag-selection-new">
+                    <input type="text" id="edit-skill-tag-new" class="input input-inline" placeholder="New tag name"
+                      aria-label="New skill tag name" />
+                    <button type="button" id="edit-skill-tag-add" class="btn btn-ghost btn-sm"
+                      title="Add this tag to the skill">Add</button>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="label" for="edit-skill-file">Import markdown file</label>
+                  <input type="file" id="edit-skill-file" class="input" accept=".md,.markdown,.txt,text/markdown,text/plain" />
+                  <p class="hint hint-inline">Optional: choose a skills markdown file to prefill the fields below.</p>
+                </div>
+                <div class="form-field">
+                  <label class="label" for="edit-skill-content">Prompt text</label>
+                  <textarea id="edit-skill-content" class="input textarea textarea-content" required rows="10"></textarea>
+                </div>
+              </div>
+              <div class="modal-edit-actions">
+                <div class="modal-edit-actions-left">
+                  <button type="button" id="edit-skill-cancel" class="btn btn-ghost"
+                    title="Close without saving">Cancel</button>
+                  <button type="button" id="edit-skill-delete" class="btn btn-ghost btn-danger"
+                    title="Delete this skill">Delete</button>
+                </div>
+                <button type="submit" id="edit-skill-save" class="btn btn-primary" title="Save changes">Save</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- Keyboard shortcuts -->
+      <section id="panel-shortcuts" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-shortcuts">
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3" />
+                <path d="M18 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3" />
+                <path d="M6 21V9" />
+                <path d="M10 21V9" />
+                <path d="M14 21V9" />
+                <path d="M18 21V9" />
+              </svg></span>
+            Keyboard shortcuts
+          </h2>
+          <p class="hint">Assign a prompt to each slot. The shortcut inserts that prompt into the focused editable field
+            (e.g. a chat input). You can change the key combinations in Chrome's extension shortcuts page.</p>
+          <div class="form-grid shortcuts-form-grid">
+            <label class="label label-with-icon" for="shortcut-slot-1">
+              <span class="label-icon" aria-hidden="true">1</span>
+              Slot 1 (Ctrl+Shift+1 / &#8984;+Shift+1)
+            </label>
+            <select id="shortcut-slot-1" class="input" aria-label="Prompt for shortcut slot 1">
+              <option value="">— None —</option>
+            </select>
+            <label class="label label-with-icon" for="shortcut-slot-2">
+              <span class="label-icon" aria-hidden="true">2</span>
+              Slot 2 (Ctrl+Shift+2 / &#8984;+Shift+2)
+            </label>
+            <select id="shortcut-slot-2" class="input" aria-label="Prompt for shortcut slot 2">
+              <option value="">— None —</option>
+            </select>
+            <label class="label label-with-icon" for="shortcut-slot-3">
+              <span class="label-icon" aria-hidden="true">3</span>
+              Slot 3 (Ctrl+Shift+3 / &#8984;+Shift+3)
+            </label>
+            <select id="shortcut-slot-3" class="input" aria-label="Prompt for shortcut slot 3">
+              <option value="">— None —</option>
+            </select>
+            <label class="label label-with-icon" for="shortcut-slot-4">
+              <span class="label-icon" aria-hidden="true">4</span>
+              Slot 4 (set key in Chrome)
+            </label>
+            <select id="shortcut-slot-4" class="input" aria-label="Prompt for shortcut slot 4">
+              <option value="">— None —</option>
+            </select>
+          </div>
+          <p class="hint" style="margin-top: 12px;">
+            <a id="shortcuts-chrome-link" href="#" target="_blank" rel="noopener">Open Chrome extension shortcuts</a> to
+            change key combinations (e.g. add Alt+P for Quick search, or set Slot 4).
+          </p>
+          <div class="shortcuts-legend">
+            <h3 class="section-subtitle">Default shortcuts</h3>
+            <ul class="hint" style="list-style: disc; padding-left: 1.5em; margin: 8px 0 0 0;">
+              <li><strong>Open prompt list</strong> — Ctrl+Shift+P (Windows/Linux) or &#8984;+Shift+P (Mac)</li>
+              <li><strong>Insert slot 1–4</strong> — Ctrl+Shift+1 through 4 (&#8984;+Shift+1–4 on Mac)</li>
+              <li><strong>Quick search</strong> — Set in Chrome (e.g. Alt+P / Opt+P)</li>
+              <li>In the popup or floating list: <strong>&uarr;/&darr;</strong> navigate, <strong>Enter</strong> select,
+                <strong>Esc</strong> close</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full backup -->
+      <section id="panel-backup" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-backup">
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg></span>
+            Full backup
+          </h2>
+          <p class="hint">Export or restore everything: prompts (with tags), tag colours, and all settings (theme,
+            display, SharePoint, etc.).</p>
+          <div class="backup-actions">
+            <button type="button" id="btn-backup-export" class="btn btn-pm-primary btn-with-icon backup-action-btn"
+              aria-label="Export full backup" title="Download full backup (prompts, tags, settings)">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg></span>
+              Export full backup
+            </button>
+            <label class="btn btn-pm-primary btn-with-icon backup-action-btn" title="Restore from a backup file">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
+              Restore from backup
+              <input type="file" id="input-backup-import" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <p id="backup-status" class="hint status-inline" aria-live="polite" style="margin-top: 12px;"></p>
+        </div>
+      </section>
+
+      <!-- Display -->
+      <section id="panel-display" class="tab-panel" role="tabpanel" aria-labelledby="tab-display">
+        <div class="section display-config-level-wrap">
+          <p class="hint" style="margin-bottom: 10px;">Choose how much of the display settings to show.</p>
+          <div class="display-config-level-btns" role="group" aria-label="Display config level">
+            <button type="button" id="display-config-basic" class="btn btn-ghost btn-with-icon display-config-btn"
+              title="Basic – theme, popup, context and floating menu only" aria-pressed="true">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M12 8v8" />
+                  <path d="m8 12 4-4 4 4" />
+                </svg></span>
+              Basic
+            </button>
+            <button type="button" id="display-config-advanced" class="btn btn-ghost btn-with-icon display-config-btn"
+              title="Advanced – all options including custom icon, custom header, and menu visibility" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51 2 2 0 0 1 4 0 1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                </svg></span>
+              Advanced
+            </button>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">Theme</h2>
+          <p class="hint">Choose a theme preset and appearance for the popup, options, and prompt form.</p>
+          <div class="form-grid">
+            <label class="label label-with-icon" for="theme-preset">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg></span>
+              Theme
+            </label>
+            <select id="theme-preset" class="input" title="Theme preset">
+              <option value="default" selected>Default</option>
+              <option value="ocean">Ocean</option>
+              <option value="forest">Forest</option>
+              <option value="sage">Sage</option>
+              <option value="custom">Custom</option>
+            </select>
+            <label class="label label-with-icon" for="theme" id="label-theme-variant">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <path d="M12 3a6 6 0 0 0 6 6c0 2.2-1.2 4.1-3 5.2V19H9v-4.8C7.2 13.1 6 11.2 6 9a6 6 0 0 0 6-6Z" />
+                </svg></span>
+              Appearance
+            </label>
+            <select id="theme" class="input" title="Light, dark or follow system">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system" selected>System (follow OS)</option>
+            </select>
+          </div>
+          <div id="theme-customise-wrap" class="theme-customise-wrap" hidden>
+            <button type="button" id="theme-customise-btn" class="btn btn-ghost">Customise…</button>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">Popup menu display</h2>
+          <p class="hint">Control how many prompts appear by default and the layout in the popup.</p>
+          <div class="form-grid">
+            <label class="label label-with-icon" for="page-size">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg></span>
+              Cards shown by default
+            </label>
+            <select id="page-size" class="input" title="Number of prompts shown before «View all»">
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="10">10</option>
+            </select>
+            <label class="label label-with-icon" for="view-mode">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg></span>
+              View
+            </label>
+            <select id="view-mode" class="input" title="List or card layout in popup">
+              <option value="list">List view (compact)</option>
+              <option value="card" selected>Card view (1 column)</option>
+              <option value="card-grid">Card view (2 columns)</option>
+            </select>
+            <label class="label label-with-icon" for="popup-default-view">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              Default view
+            </label>
+            <select id="popup-default-view" class="input" title="Which view to show first when the popup is opened">
+              <option value="all">All prompts</option>
+              <option value="skills">All skills</option>
+              <option value="favourites">Favourites: Prompts</option>
+              <option value="skillFavourites">Favourites: Skills</option>
+            </select>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">SharePoint menu display</h2>
+          <p class="hint">Add or edit list definitions on the <strong>SharePoint Lists</strong> tab anytime (no need to
+            enable this first). Turn <strong>Enable</strong> on to show <strong>Assign lists</strong> below and to show
+            <strong>Save to library</strong> on matching Microsoft List pages.</p>
+          <div class="form-grid" style="align-items: center;">
+            <label class="label label-with-icon" for="sharepoint-menu-enabled">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 18h16" />
+                </svg></span>
+              Enable
+            </label>
+            <label class="toggle-label" for="sharepoint-menu-enabled">
+              <input type="checkbox" id="sharepoint-menu-enabled"
+                aria-describedby="sharepoint-menu-enabled-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="sharepoint-menu-enabled-desc" class="toggle-label-text">Show Save to library on matching Microsoft
+                List pages</span>
+            </label>
+          </div>
+          <div id="sharepoint-menu-detail" class="sharepoint-menu-detail" hidden style="margin-top: 16px;">
+            <div id="sharepoint-assign-lists-wrap" class="floating-menu-providers-wrap">
+              <label class="label label-with-icon" for="sharepoint-active-list-select">
+                <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                  </svg></span>
+                Assign lists
+              </label>
+              <p class="hint">Lists are <strong>not</strong> active for Save until you add them here. New lists you create
+                on <strong>SharePoint Lists</strong> stay off until you assign them. Remove a chip to exclude a list.
+                Click <strong>Save</strong> below when done.</p>
+              <div class="floating-menu-providers-add-row">
+                <select id="sharepoint-active-list-select" class="input floating-menu-provider-select"
+                  aria-label="Select SharePoint list to assign" title="Choose a list to add">
+                  <option value="">Select from list to add…</option>
+                </select>
+              </div>
+              <div id="sharepoint-active-lists-chips" class="floating-menu-providers-chips" role="list"
+                aria-label="Lists where Save to library is shown"></div>
+            </div>
+          </div>
+        </div>
+        <div class="section" id="floating-menu-providers-section">
+          <h2 class="section-title">Assign prompt providers</h2>
+          <p class="hint">Choose which configured <strong>prompt providers</strong> this extension may run on (URL
+            patterns from the <strong>Providers</strong> tab): floating menu, in-page paste helpers, and context-menu
+            integration. Turn on <strong>Enable floating menu</strong> below to show the FAB on those sites.</p>
+          <div class="options-callout" role="note" aria-label="About browser permissions when saving">
+            <p class="options-callout-title">Permission window when you Save</p>
+            <p class="options-callout-body">Chrome shows its <strong>own</strong> dialog for site access — extensions
+              cannot restyle that popup. If you have providers assigned, <strong>Save</strong> asks for permission to
+              match the URL patterns listed under <strong>Show details</strong>. Choose <strong>Allow</strong> so the
+              extension can run on those sites; <strong>Deny</strong> leaves them off until you save again and allow.
+              You can also change access later under the extension’s <strong>Site access</strong> (from
+              <code>chrome://extensions</code> → AI Codex → Details).</p>
+          </div>
+          <div id="floating-menu-providers-wrap" class="floating-menu-providers-wrap">
+            <label class="label label-with-icon" for="floating-menu-provider-select">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg></span>
+              Assign providers
+            </label>
+            <p class="hint">Select from the list to add providers. The extension runs on those URL patterns after you
+              <strong>Allow</strong> the browser prompt on <strong>Save</strong> (see the note above). The floating FAB
+              appears on those sites only when
+              <strong>Enable floating menu</strong> is on below. Configure provider definitions in the
+              <strong>Providers</strong> tab.</p>
+            <div class="floating-menu-providers-add-row">
+              <select id="floating-menu-provider-select" class="input floating-menu-provider-select"
+                aria-label="Select provider to add" title="Choose a provider to add to the list">
+                <option value="">Select from list to add…</option>
+              </select>
+            </div>
+            <div id="floating-menu-providers-list" class="floating-menu-providers-chips" role="list"
+              aria-label="Assigned providers"></div>
+          </div>
+          <div id="floating-menu-urls-wrap" class="floating-menu-urls-wrap hidden">
+            <label class="label label-with-icon" for="floating-menu-urls">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg></span>
+              URL patterns (legacy)
+            </label>
+            <textarea id="floating-menu-urls" class="input textarea" rows="2" placeholder="Computed from providers"
+              aria-label="Floating menu URL patterns" title="Filled from assigned providers" readonly></textarea>
+          </div>
+        </div>
+        <div class="section" id="display-context-menu-section">
+          <h2 class="section-title">Context menu display</h2>
+          <p class="hint">When enabled, right-click on editable text or a selection can show prompt and skill actions in
+            the browser context menu. Use the options below to show or hide each item.</p>
+          <div class="form-grid context-menu-form-grid">
+            <label class="label label-with-icon" for="context-menu-enabled">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="1" />
+                  <circle cx="12" cy="5" r="1" />
+                  <circle cx="12" cy="19" r="1" />
+                </svg></span>
+              Enable context menus
+            </label>
+            <label class="toggle-label" for="context-menu-enabled">
+              <input type="checkbox" id="context-menu-enabled" checked aria-describedby="context-menu-toggle-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="context-menu-toggle-desc" class="toggle-label-text">Show context menu on right-click</span>
+            </label>
+            <div id="context-menu-items-wrap" class="context-menu-items-wrap display-advanced-section">
+              <div class="form-grid" style="align-items: center;">
+                <label class="label label-with-icon" for="context-menu-use-prompt-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                      <path d="M12 11v6" />
+                      <path d="M9 14h6" />
+                    </svg></span>
+                  Use prompt
+                </label>
+                <label class="toggle-label" for="context-menu-use-prompt-enabled">
+                  <input type="checkbox" id="context-menu-use-prompt-enabled" checked
+                    aria-describedby="context-menu-use-prompt-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-use-prompt-desc" class="toggle-label-text">Show submenu to insert a saved
+                    prompt at the cursor and copy composed text to the clipboard</span>
+                </label>
+                <label class="label label-with-icon" for="context-menu-copy-prompt-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg></span>
+                  Copy prompt
+                </label>
+                <label class="toggle-label" for="context-menu-copy-prompt-enabled">
+                  <input type="checkbox" id="context-menu-copy-prompt-enabled" checked
+                    aria-describedby="context-menu-copy-prompt-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-copy-prompt-desc" class="toggle-label-text">Show submenu to copy composed
+                    prompt text to the clipboard only (no insert)</span>
+                </label>
+                <label class="label label-with-icon" for="context-menu-add-prompt-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg></span>
+                  Add new prompt
+                </label>
+                <label class="toggle-label" for="context-menu-add-prompt-enabled">
+                  <input type="checkbox" id="context-menu-add-prompt-enabled" checked
+                    aria-describedby="context-menu-add-prompt-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-add-prompt-desc" class="toggle-label-text">Show Add from clipboard / Copy from
+                    selected</span>
+                </label>
+                <label class="label label-with-icon" for="context-menu-use-skill-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v6" />
+                      <path d="M9 6h6" />
+                      <rect x="4" y="10" width="16" height="10" rx="2" />
+                      <path d="M7 15h10" />
+                    </svg></span>
+                  Use skill
+                </label>
+                <label class="toggle-label" for="context-menu-use-skill-enabled">
+                  <input type="checkbox" id="context-menu-use-skill-enabled" checked
+                    aria-describedby="context-menu-use-skill-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-use-skill-desc" class="toggle-label-text">Show submenu to insert a saved
+                    skill at the cursor and copy composed text to the clipboard</span>
+                </label>
+                <label class="label label-with-icon" for="context-menu-copy-skill-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg></span>
+                  Copy skill
+                </label>
+                <label class="toggle-label" for="context-menu-copy-skill-enabled">
+                  <input type="checkbox" id="context-menu-copy-skill-enabled" checked
+                    aria-describedby="context-menu-copy-skill-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-copy-skill-desc" class="toggle-label-text">Show submenu to copy composed
+                    skill text to the clipboard only (no insert)</span>
+                </label>
+                <label class="label label-with-icon" for="context-menu-add-skill-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v6" />
+                      <path d="M9 6h6" />
+                      <rect x="4" y="10" width="16" height="10" rx="2" />
+                      <path d="M7 15h10" />
+                      <path d="M7 19h6" />
+                    </svg></span>
+                  Add new skill
+                </label>
+                <label class="toggle-label" for="context-menu-add-skill-enabled">
+                  <input type="checkbox" id="context-menu-add-skill-enabled" checked
+                    aria-describedby="context-menu-add-skill-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="context-menu-add-skill-desc" class="toggle-label-text">Show Add from clipboard / Copy from
+                    selected for skills</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="floating-menu-display-section" class="section">
+          <h2 class="section-title">Floating menu display</h2>
+          <p class="hint">When enabled, a floating prompt menu appears on pages that match the providers you assigned in
+            <strong>Assign prompt providers</strong> above. Add or edit provider definitions under the
+            <strong>Providers</strong> tab. Control how many prompts appear by default and the layout in the floating
+            menu panel. Appearance follows the theme above (use Theme to preview light and dark).</p>
+          <div class="form-grid floating-menu-display-form-grid" style="align-items: center;">
+            <label class="label label-with-icon" for="floating-menu-enabled">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4" />
+                  <path d="m4.93 4.93 2.83 2.83" />
+                  <path d="M2 12h4" />
+                  <path d="m4.93 19.07 2.83-2.83" />
+                  <path d="M12 18v4" />
+                  <path d="m17.07 19.07-2.83-2.83" />
+                  <path d="M18 12h4" />
+                  <path d="m19.07 4.93-2.83 2.83" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg></span>
+              Enable floating menu
+            </label>
+            <label class="toggle-label" for="floating-menu-enabled">
+              <input type="checkbox" id="floating-menu-enabled" checked aria-describedby="floating-menu-toggle-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="floating-menu-toggle-desc" class="toggle-label-text">Show floating menu on configured
+                providers</span>
+            </label>
+            <label class="label label-with-icon" for="floating-menu-page-size">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg></span>
+              Cards shown by default
+            </label>
+            <select id="floating-menu-page-size" class="input"
+              title="Prompts shown in floating panel before «Show more»">
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="10">10</option>
+            </select>
+            <label class="label label-with-icon" for="floating-menu-view-mode">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg></span>
+              View
+            </label>
+            <select id="floating-menu-view-mode" class="input" title="List or card layout in floating panel">
+              <option value="list">List view (compact)</option>
+              <option value="card" selected>Card view (1 column)</option>
+              <option value="card-grid">Card view (2 columns)</option>
+            </select>
+            <label class="label label-with-icon" for="floating-menu-default-view">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg></span>
+              Default view
+            </label>
+            <select id="floating-menu-default-view" class="input"
+              title="Which view to show first when the floating menu is opened">
+              <option value="all">All prompts</option>
+              <option value="skills">All skills</option>
+              <option value="favourites">Favourites: Prompts</option>
+              <option value="skillFavourites">Favourites: Skills</option>
+            </select>
+
+            <div class="display-config-row floating-menu-toggle-row" style="grid-column: 1 / -1;">
+              <label class="label label-with-icon" for="floating-menu-use-provider-icon">
+                <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M8 12h8" />
+                    <path d="M12 8v8" />
+                  </svg></span>
+                Use provider icon
+              </label>
+              <label class="toggle-label" for="floating-menu-use-provider-icon">
+                <input type="checkbox" id="floating-menu-use-provider-icon"
+                  aria-describedby="floating-menu-use-provider-icon-desc" />
+                <span class="toggle-slider" aria-hidden="true"></span>
+                <span class="toggle-divider" aria-hidden="true"></span>
+                <span id="floating-menu-use-provider-icon-desc" class="toggle-label-text">Use each matched provider’s icon
+                  on its sites (overrides the FAB preset below when an icon is set for that provider)</span>
+              </label>
+            </div>
+            <div id="floating-menu-when-enabled-wrap" class="floating-menu-when-enabled-wrap">
+              <div class="display-advanced-section display-config-row floating-menu-toggle-row" style="grid-column: 1 / -1;">
+                <label class="label label-with-icon" for="floating-menu-toolbar-enabled">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="6" x="3" y="4" rx="1" />
+                      <rect width="18" height="6" x="3" y="14" rx="1" />
+                      <path d="M8 4v6" />
+                      <path d="M16 4v6" />
+                      <path d="M8 14v6" />
+                      <path d="M16 14v6" />
+                    </svg></span>
+                  Toolbar beneath icon
+                </label>
+                <label class="toggle-label" for="floating-menu-toolbar-enabled">
+                  <input type="checkbox" id="floating-menu-toolbar-enabled" checked
+                    aria-describedby="floating-menu-toolbar-desc" />
+                  <span class="toggle-slider" aria-hidden="true"></span>
+                  <span class="toggle-divider" aria-hidden="true"></span>
+                  <span id="floating-menu-toolbar-desc" class="toggle-label-text">Show add, search and settings under
+                    the floating icon</span>
+                </label>
+              </div>
+              <div id="floating-menu-toolbar-items-wrap"
+                class="floating-menu-toolbar-items-wrap display-advanced-section">
+                <div class="form-grid" style="align-items: center;">
+                  <label class="label label-with-icon" for="floating-menu-toolbar-add">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                      </svg></span>
+                    Add prompt
+                  </label>
+                  <label class="toggle-label" for="floating-menu-toolbar-add">
+                    <input type="checkbox" id="floating-menu-toolbar-add" checked
+                      aria-describedby="floating-menu-toolbar-add-desc" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="floating-menu-toolbar-add-desc" class="toggle-label-text">Show add button in
+                      toolbar</span>
+                  </label>
+                  <label class="label label-with-icon" for="floating-menu-toolbar-search">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg></span>
+                    Search
+                  </label>
+                  <label class="toggle-label" for="floating-menu-toolbar-search">
+                    <input type="checkbox" id="floating-menu-toolbar-search" checked
+                      aria-describedby="floating-menu-toolbar-search-desc" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="floating-menu-toolbar-search-desc" class="toggle-label-text">Show search button in
+                      toolbar</span>
+                  </label>
+                  <label class="label label-with-icon" for="floating-menu-toolbar-settings">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51 2 2 0 0 1 4 0 1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                      </svg></span>
+                    Settings
+                  </label>
+                  <label class="toggle-label" for="floating-menu-toolbar-settings">
+                    <input type="checkbox" id="floating-menu-toolbar-settings" checked
+                      aria-describedby="floating-menu-toolbar-settings-desc" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="floating-menu-toolbar-settings-desc" class="toggle-label-text">Show settings button in
+                      toolbar</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">Default behaviour</h2>
+          <p class="hint">Choose whether add, edit and view open in the side panel, an inline modal on this settings page, or a separate expanded window (large popup, same as Expand in the side panel). Enable or disable the Skills section in prompt forms using the toggle below.</p>
+          <div class="form-grid">
+            <label class="label label-with-icon" for="default-add-behavior">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg></span>
+              Add
+            </label>
+            <select id="default-add-behavior" class="input" title="Choose where new prompt or skill forms open by default">
+              <option value="sidepanel">Side panel</option>
+              <option value="modal">Modal (inline)</option>
+              <option value="extended">Extended</option>
+            </select>
+            <label class="label label-with-icon" for="default-edit-behavior">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" /></svg></span>
+              Edit
+            </label>
+            <select id="default-edit-behavior" class="input" title="Choose where edit actions open by default">
+              <option value="sidepanel">Side panel</option>
+              <option value="modal">Modal (inline)</option>
+              <option value="extended">Extended</option>
+            </select>
+            <label class="label label-with-icon" for="default-view-behavior">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z" /><circle cx="12" cy="12" r="3" /></svg></span>
+              View
+            </label>
+            <select id="default-view-behavior" class="input" title="Choose where read-only open actions appear by default">
+              <option value="sidepanel">Side panel</option>
+              <option value="modal">Modal (inline)</option>
+              <option value="extended">Extended</option>
+            </select>
+          </div>
+          <div class="form-grid" style="align-items: center; margin-top: 14px;">
+            <label class="label" for="skills-enabled">Enable skills</label>
+            <label class="toggle-label" for="skills-enabled">
+              <input type="checkbox" id="skills-enabled" checked aria-describedby="skills-enabled-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="skills-enabled-desc" class="toggle-label-text">Show the Skills section when adding or editing a prompt</span>
+            </label>
+          </div>
+        </div>
+        <div class="section display-advanced-section" data-display-level="advanced">
+          <h2 class="section-title">Options Menu Visibility</h2>
+          <p class="hint">Choose which sections appear in the options menu strip. Display and Prompt Management always stay visible. Use the toggles below to show or hide SharePoint Lists and other optional tabs.</p>
+          <div class="section-actions" style="margin-bottom: 12px;">
+            <button type="button" id="options-tabs-select-all" class="btn btn-ghost btn-sm" title="Show all available menu items">Select all</button>
+            <button type="button" id="options-tabs-deselect-all" class="btn btn-ghost btn-sm" title="Hide all optional menu items">Deselect all</button>
+          </div>
+          <div class="form-grid" style="align-items: center;">
+            <label class="label" for="options-tab-visible-skills">Skills Management</label>
+            <label class="toggle-label" for="options-tab-visible-skills">
+              <input type="checkbox" id="options-tab-visible-skills" checked aria-describedby="options-tab-visible-skills-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-skills-desc" class="toggle-label-text">Show Skills Management in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-tags">Tag Management</label>
+            <label class="toggle-label" for="options-tab-visible-tags">
+              <input type="checkbox" id="options-tab-visible-tags" checked aria-describedby="options-tab-visible-tags-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-tags-desc" class="toggle-label-text">Show Tag Management in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-providers">Providers</label>
+            <label class="toggle-label" for="options-tab-visible-providers">
+              <input type="checkbox" id="options-tab-visible-providers" checked aria-describedby="options-tab-visible-providers-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-providers-desc" class="toggle-label-text">Show Providers in the menu strip</span>
+            </label>
+            <label class="label options-tab-sub-label" for="options-tab-visible-provider-prompts">Prompt Providers</label>
+            <label class="toggle-label options-tab-sub-toggle" for="options-tab-visible-provider-prompts">
+              <input type="checkbox" id="options-tab-visible-provider-prompts" checked aria-describedby="options-tab-visible-provider-prompts-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-provider-prompts-desc" class="toggle-label-text">Show Prompt Providers tab within Providers</span>
+            </label>
+            <label class="label options-tab-sub-label" for="options-tab-visible-provider-skills">Skill Providers</label>
+            <label class="toggle-label options-tab-sub-toggle" for="options-tab-visible-provider-skills">
+              <input type="checkbox" id="options-tab-visible-provider-skills" checked aria-describedby="options-tab-visible-provider-skills-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-provider-skills-desc" class="toggle-label-text">Show Skill Providers tab within Providers</span>
+            </label>
+            <label class="label" for="options-tab-visible-sharepoint">SharePoint Lists</label>
+            <label class="toggle-label" for="options-tab-visible-sharepoint">
+              <input type="checkbox" id="options-tab-visible-sharepoint" checked aria-describedby="options-tab-visible-sharepoint-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-sharepoint-desc" class="toggle-label-text">Show SharePoint Lists in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-shortcuts">Shortcuts</label>
+            <label class="toggle-label" for="options-tab-visible-shortcuts">
+              <input type="checkbox" id="options-tab-visible-shortcuts" checked aria-describedby="options-tab-visible-shortcuts-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-shortcuts-desc" class="toggle-label-text">Show Shortcuts in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-backup">System Backup</label>
+            <label class="toggle-label" for="options-tab-visible-backup">
+              <input type="checkbox" id="options-tab-visible-backup" checked aria-describedby="options-tab-visible-backup-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-backup-desc" class="toggle-label-text">Show System Backup in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-faq">FAQ</label>
+            <label class="toggle-label" for="options-tab-visible-faq">
+              <input type="checkbox" id="options-tab-visible-faq" checked aria-describedby="options-tab-visible-faq-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-faq-desc" class="toggle-label-text">Show FAQ in the menu strip</span>
+            </label>
+            <label class="label" for="options-tab-visible-about">About</label>
+            <label class="toggle-label" for="options-tab-visible-about">
+              <input type="checkbox" id="options-tab-visible-about" checked aria-describedby="options-tab-visible-about-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="options-tab-visible-about-desc" class="toggle-label-text">Show About in the menu strip</span>
+            </label>
+          </div>
+        </div>
+        <div id="display-variable-usage" class="section display-advanced-section" data-display-level="advanced">
+          <h2 id="display-variable-usage-title" class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l9 4-9 4-9-4 9-4z" />
+                <path d="M3 10l9 4 9-4" />
+                <path d="M3 14l9 4 9-4" />
+                <path d="M12 22V6" />
+              </svg></span>
+            Variable Usage
+          </h2>
+          <p class="hint">Choose how <code>{{var}}</code> placeholders are handled when inserting prompts into an input
+            box.</p>
+          <div class="form-grid" style="align-items: center;">
+            <label class="label" for="variable-usage-mode">When inserting a prompt with variables</label>
+            <select id="variable-usage-mode" class="input" aria-label="Variable usage mode">
+              <option value="modal" selected>Default: popup for input before placement</option>
+              <option value="autoFocus">No popup: auto-focus first variable</option>
+            </select>
+          </div>
+          <p class="hint" style="margin-top: 10px;">
+            Auto-focus mode inserts the prompt with variables replaced by empty values, then places the cursor where the
+            first variable value should be.
+          </p>
+          <div style="padding: 0; margin-top: 18px;">
+            <div class="form-grid" style="align-items: center;">
+              <label class="label" for="variable-placeholder-mode">Variable input placeholder text</label>
+              <select id="variable-placeholder-mode" class="input" aria-label="Variable placeholder text mode">
+                <option value="varName" selected>Default: variable name</option>
+                <option value="custom">Custom text</option>
+              </select>
+            </div>
+            <div id="variable-placeholder-custom-wrap" hidden>
+              <div class="form-grid" style="align-items: center;">
+                <label class="label" for="variable-placeholder-custom">Custom placeholder</label>
+                <input type="text" id="variable-placeholder-custom" class="input"
+                  placeholder="e.g. Enter value for {{var}}" aria-label="Custom placeholder text" />
+              </div>
+              <p class="hint" style="margin-top: 10px;">
+                Supports <code>{{var}}</code> to include the variable name per input.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="section display-advanced-section" data-display-level="advanced">
+          <h2 class="section-title">Custom header</h2>
+          <p class="hint">Optionally show a custom title in the popup, floating menu, and options page header. Choose
+            prefix (e.g. Acme – AI Codex) or use your text as the full title.</p>
+          <div class="form-grid">
+            <label class="label label-with-icon" for="custom-header-enabled">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  <path d="M8 7h8" />
+                  <path d="M8 12h8" />
+                </svg></span>
+              Enable custom header
+            </label>
+            <label class="toggle-label" for="custom-header-enabled">
+              <input type="checkbox" id="custom-header-enabled" aria-describedby="custom-header-enabled-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="custom-header-enabled-desc" class="toggle-label-text">Show a custom title in popup, context and
+                floating menus</span>
+            </label>
+            <div id="custom-header-options-wrap" class="custom-header-options-wrap" hidden>
+              <label class="label" for="custom-header-prefix">Header text</label>
+              <div class="custom-header-input-row">
+                <input type="text" id="custom-header-prefix" class="input" placeholder="e.g. Acme – " maxlength="80"
+                  aria-label="Custom header text" title="Used as prefix before AI Codex or as full title" />
+                <div class="custom-header-style-toggle-row">
+                  <span class="custom-header-style-option-label">Prefix</span>
+                  <label class="toggle-label" for="custom-header-style-toggle">
+                    <input type="checkbox" id="custom-header-style-toggle" name="custom-header-style-toggle"
+                      aria-label="Prefix or Full title"
+                      title="Off: Prefix (e.g. Acme – AI Codex). On: Full title (use your text only)." />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                  </label>
+                  <span class="custom-header-style-option-label">Full title</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section display-advanced-section" data-display-level="advanced">
+          <h2 class="section-title">Custom icons</h2>
+          <p class="hint">Choose a preset icon set (each includes light and dark mode) or upload your own. Then enable
+            custom icons below and choose where to use them (popup and floating menu).</p>
+          <div class="form-grid custom-icons-form-grid">
+            <label class="label label-with-icon" for="custom-icons-enabled">
+              <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L2 21" />
+                </svg></span>
+              Enable custom icons
+            </label>
+            <label class="toggle-label" for="custom-icons-enabled">
+              <input type="checkbox" id="custom-icons-enabled" aria-describedby="custom-icons-enabled-desc" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+              <span class="toggle-divider" aria-hidden="true"></span>
+              <span id="custom-icons-enabled-desc" class="toggle-label-text">When on, choose light and dark icons below;
+                then enable them in each area</span>
+            </label>
+            <div id="custom-icons-options-wrap" class="custom-icons-options-wrap">
+              <div class="form-grid" style="align-items: center;">
+                <label class="label label-with-icon" for="custom-icon-preset">
+                  <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                      <circle cx="9" cy="9" r="2" />
+                      <path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L2 21" />
+                    </svg></span>
+                  Icon set
+                </label>
+                <span class="custom-icon-preset-row">
+                  <select id="custom-icon-preset" class="input" aria-label="Choose icon set"
+                    title="Default, preset sets (32×32 light + dark), or upload your own">
+                    <!-- Options populated from ICON_PRESET_OPTIONS in options.js -->
+                  </select>
+                  <img id="custom-icon-preset-preview" class="custom-icon-preset-preview" src="" alt="" width="32"
+                    height="32" hidden aria-hidden="true" />
+                </span>
+              </div>
+              <div id="custom-icon-upload-wrap" class="custom-icon-upload-wrap" hidden>
+                <div class="form-grid" style="align-items: center;">
+                  <label class="label label-with-icon" for="floating-menu-fab-icon-input">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                      </svg></span>
+                    Light mode
+                  </label>
+                  <div class="floating-menu-fab-icon-wrap">
+                    <input type="file" id="floating-menu-fab-icon-input" accept="image/*" hidden
+                      aria-label="Choose light mode icon" />
+                    <button type="button" id="floating-menu-fab-icon-choose" class="btn btn-ghost btn-with-icon"
+                      title="Upload light mode icon (32×32 px recommended)">
+                      <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="17 8 12 3 7 8" />
+                          <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg></span>
+                      Choose image
+                    </button>
+                    <img id="floating-menu-fab-icon-preview" class="floating-menu-fab-icon-preview" src=""
+                      alt="Light icon preview" width="32" height="32" hidden />
+                    <button type="button" id="floating-menu-fab-icon-clear" class="btn btn-ghost btn-with-icon"
+                      title="Clear light icon" hidden>
+                      <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="18" y1="6" x2="6" y2="18" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg></span>
+                      Clear
+                    </button>
+                  </div>
+                  <label class="label label-with-icon" for="floating-menu-fab-icon-dark-input">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                      </svg></span>
+                    Dark mode
+                  </label>
+                  <div class="floating-menu-fab-icon-wrap">
+                    <input type="file" id="floating-menu-fab-icon-dark-input" accept="image/*" hidden
+                      aria-label="Choose dark mode icon" />
+                    <button type="button" id="floating-menu-fab-icon-dark-choose" class="btn btn-ghost btn-with-icon"
+                      title="Upload dark mode icon (32×32 px recommended)">
+                      <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="17 8 12 3 7 8" />
+                          <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg></span>
+                      Choose image
+                    </button>
+                    <img id="floating-menu-fab-icon-dark-preview" class="floating-menu-fab-icon-preview" src=""
+                      alt="Dark icon preview" width="32" height="32" hidden />
+                    <button type="button" id="floating-menu-fab-icon-dark-clear" class="btn btn-ghost btn-with-icon"
+                      title="Clear dark icon" hidden>
+                      <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="18" y1="6" x2="6" y2="18" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg></span>
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <p class="hint floating-menu-fab-icon-hint">PNG, JPG or SVG; 32×32 px or square recommended. Set light
+                  and dark for best results.</p>
+              </div>
+            </div>
+            <div id="custom-icons-use-group" class="custom-icons-use-group" style="grid-column: 1 / -1;">
+              <p class="custom-icons-use-group-title">Use custom icon in</p>
+              <span id="custom-icons-use-group-hint" class="custom-icon-toggle-hint" role="status" aria-live="polite"
+                hidden>Enable custom icons above to use these options.</span>
+              <div class="custom-icons-use-rows">
+                <div class="display-advanced-section display-config-row custom-icon-use-row"
+                  id="custom-icon-use-row-popup">
+                  <label class="label label-with-icon" for="popup-use-custom-icon" id="label-popup-use-custom-icon">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="2" />
+                        <circle cx="9" cy="9" r="2" />
+                        <path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L2 21" />
+                      </svg></span>
+                    Popup
+                  </label>
+                  <label class="toggle-label" for="popup-use-custom-icon" id="toggle-label-popup-use-custom-icon"
+                    title="">
+                    <input type="checkbox" id="popup-use-custom-icon" aria-describedby="popup-use-custom-icon-desc" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="popup-use-custom-icon-desc" class="toggle-label-text">Use custom icons for the extension
+                      toolbar (popup) icon</span>
+                  </label>
+                </div>
+                <!--NOT SUPPORTED div class="display-advanced-section display-config-row custom-icon-use-row" id="custom-icon-use-row-context">
+                  <label class="label label-with-icon" for="context-menu-use-custom-icon" id="label-context-menu-use-custom-icon">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L2 21"/></svg></span>
+                    Context menu
+                  </label>
+                  <label class="toggle-label" for="context-menu-use-custom-icon" id="toggle-label-context-menu-use-custom-icon" title="">
+                    <input type="checkbox" id="context-menu-use-custom-icon" aria-describedby="context-menu-use-custom-icon-desc context-menu-use-custom-icon-hint" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="context-menu-use-custom-icon-desc" class="toggle-label-text">Use custom icons for context menu items</span>
+                  </label>
+                  <span id="context-menu-use-custom-icon-hint" class="custom-icon-toggle-hint" role="status" aria-live="polite" hidden>Enable context menus above to use a custom icon here.</span>
+                </div>-->
+                <div class="display-advanced-section display-config-row custom-icon-use-row"
+                  id="custom-icon-use-row-floating">
+                  <label class="label label-with-icon" for="floating-menu-fab-icon-enabled"
+                    id="label-floating-menu-fab-icon-enabled">
+                    <span class="label-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="2" />
+                        <circle cx="9" cy="9" r="2" />
+                        <path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L2 21" />
+                      </svg></span>
+                    Floating menu
+                  </label>
+                  <label class="toggle-label" for="floating-menu-fab-icon-enabled"
+                    id="toggle-label-floating-menu-fab-icon-enabled" title="">
+                    <input type="checkbox" id="floating-menu-fab-icon-enabled" checked
+                      aria-describedby="floating-menu-fab-icon-enabled-desc floating-menu-use-custom-icon-hint" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                    <span class="toggle-divider" aria-hidden="true"></span>
+                    <span id="floating-menu-fab-icon-enabled-desc" class="toggle-label-text">Use custom icons for the
+                      floating button</span>
+                  </label>
+                  <span id="floating-menu-use-custom-icon-hint" class="custom-icon-toggle-hint" role="status"
+                    aria-live="polite" hidden>Enable floating menu above to use a custom icon here.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag Management -->
+      <section id="panel-tags" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-tags">
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2H2v10l9.29 9.29c.94.94 2.46.94 3.4 0l6.6-6.6c.94-.94.94-2.46 0-3.4L12 2Z" />
+                <path d="M7 7h.01" />
+              </svg></span>
+            Add tag
+          </h2>
+          <p class="hint">Create a tag and add it to prompts, skills, or both. You can also add or edit tags when editing a prompt or skill.</p>
+          <div class="tag-add-form">
+            <input type="text" id="tag-add-name" class="input" placeholder="Tag name" aria-label="Tag name"
+              title="Name for the new tag" />
+            <div class="tag-add-prompts-wrap">
+              <button type="button" id="tag-add-prompts-trigger" class="input tag-add-prompts-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-label="Select prompts to add tag to"
+                title="Choose which prompts get this tag">Select prompts…</button>
+              <div id="tag-add-prompts-dropdown" class="tag-add-prompts-dropdown hidden" role="listbox"></div>
+            </div>
+            <div class="tag-add-prompts-wrap">
+              <button type="button" id="tag-add-skills-trigger" class="input tag-add-prompts-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-label="Select skills to add tag to"
+                title="Choose which skills get this tag">Select skills…</button>
+              <div id="tag-add-skills-dropdown" class="tag-add-prompts-dropdown hidden" role="listbox"></div>
+            </div>
+            <button type="button" id="tag-add-btn" class="btn btn-pm-primary"
+              title="Create tag and assign to selected prompts and/or skills">Add tag</button>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">Tags in your library</h2>
+          <p class="hint">Edit which prompts or skills have the tag, rename a tag (updates all prompts and skills), or remove it from everything.</p>
+          <div id="tag-list" class="tag-list" role="list"></div>
+          <p id="tag-list-empty" class="hint prompt-mgmt-empty" hidden>No tags yet. Add a tag above or when editing a
+            prompt.</p>
+        </div>
+
+        <dialog id="modal-rename-tag" class="modal-rename-tag" aria-labelledby="rename-tag-title"
+          aria-describedby="rename-tag-desc">
+          <div class="modal-rename-tag-content">
+            <h2 id="rename-tag-title" class="section-title">Rename tag</h2>
+            <p id="rename-tag-desc" class="hint">This will update the tag in all prompts that use it.</p>
+            <form id="form-rename-tag">
+              <input type="hidden" id="rename-tag-current" />
+              <div class="form-field">
+                <label class="label" for="rename-tag-input">New tag name</label>
+                <input type="text" id="rename-tag-input" class="input" required maxlength="200"
+                  placeholder="Enter new name" />
+              </div>
+              <div class="modal-rename-tag-actions">
+                <button type="button" id="rename-tag-cancel" class="btn btn-ghost"
+                  title="Close without saving">Cancel</button>
+                <button type="submit" id="rename-tag-submit" class="btn btn-primary"
+                  title="Save new tag name">Rename</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+
+        <dialog id="modal-edit-tag" class="modal-edit-tag" aria-labelledby="edit-tag-title"
+          aria-describedby="edit-tag-desc">
+          <div class="modal-edit-tag-content">
+            <h2 id="edit-tag-title" class="section-title">Edit tag assignments</h2>
+            <p id="edit-tag-desc" class="hint">Uncheck items to remove this tag from them. Save to apply.</p>
+            <input type="hidden" id="edit-tag-name" />
+            <div class="edit-tag-tabs" role="tablist">
+              <button type="button" id="edit-tag-tab-prompts" class="edit-tag-tab active" role="tab"
+                aria-selected="true" data-tab="prompts">Prompts</button>
+              <button type="button" id="edit-tag-tab-skills" class="edit-tag-tab" role="tab"
+                aria-selected="false" data-tab="skills">Skills</button>
+            </div>
+            <div id="edit-tag-prompts-section">
+              <div id="edit-tag-list" class="edit-tag-list" role="list"></div>
+              <p id="edit-tag-prompts-empty" class="hint edit-tag-section-empty" hidden>No prompts have this tag.</p>
+            </div>
+            <div id="edit-tag-skills-section" hidden>
+              <div id="edit-tag-skills-list" class="edit-tag-list" role="list"></div>
+              <p id="edit-tag-skills-empty" class="hint edit-tag-section-empty" hidden>No skills have this tag.</p>
+            </div>
+            <div class="modal-edit-tag-actions">
+              <button type="button" id="edit-tag-cancel" class="btn btn-ghost"
+                title="Close without saving">Cancel</button>
+              <button type="button" id="edit-tag-save" class="btn btn-primary" title="Save changes">Save</button>
+            </div>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- Providers -->
+      <section id="panel-providers" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-providers">
+        <div class="section">
+          <h2 id="providers-section-title" class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4" />
+                <path d="m4.93 4.93 2.83 2.83" />
+                <path d="M2 12h4" />
+                <path d="m4.93 19.07 2.83-2.83" />
+                <path d="M12 18v4" />
+                <path d="m17.07 19.07-2.83-2.83" />
+                <path d="M18 12h4" />
+                <path d="m19.07 4.93-2.83 2.83" />
+                <circle cx="12" cy="12" r="4" />
+              </svg></span>
+            Providers
+          </h2>
+          <p id="providers-section-hint" class="hint">Providers define URL patterns and the chat input for &quot;Use here&quot;. Under
+            <strong>Display</strong>, use <strong>Assign prompt providers</strong> to choose which providers this browser
+            may run on (and where the floating menu can appear when enabled).</p>
+          <div class="providers-subtabs" role="tablist" aria-label="Switch provider type">
+            <button type="button" id="providers-tab-prompts" class="btn btn-ghost providers-subtab is-active" role="tab" aria-selected="true">Prompt providers</button>
+            <button type="button" id="providers-tab-skills" class="btn btn-ghost providers-subtab" role="tab" aria-selected="false">Skill providers</button>
+          </div>
+          <div class="providers-actions">
+            <button type="button" id="btn-add-provider" class="btn btn-pm-primary btn-with-icon"
+              title="Add a new provider">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg></span>
+              <span id="btn-add-provider-text">Add provider</span>
+            </button>
+          </div>
+          <ul id="providers-list" class="providers-list" role="list"></ul>
+          <p id="providers-list-empty" class="hint prompt-mgmt-empty" hidden>No providers. Add one above or restore
+            defaults from System Backup.</p>
+        </div>
+
+        <dialog id="modal-provider" class="modal modal-provider" aria-labelledby="modal-provider-title">
+          <div class="modal-provider-content">
+            <div class="modal-provider-header">
+              <h2 id="modal-provider-title" class="section-title">Provider</h2>
+              <button type="button" class="btn btn-ghost btn-icon-only modal-provider-close"
+                aria-label="Close">×</button>
+            </div>
+            <form id="form-provider" class="form-provider">
+              <input type="hidden" id="provider-id" />
+              <div class="form-field">
+                <label class="label" for="provider-name">Title</label>
+                <input type="text" id="provider-name" class="input" required maxlength="200"
+                  placeholder="e.g. My Chat" />
+              </div>
+              <div class="form-field">
+                <label id="provider-patterns-label" class="label" for="provider-patterns">URL patterns</label>
+                <p id="provider-patterns-hint" class="hint hint-inline">One pattern per line (e.g. <code>*://example.com/chat/*</code>). The
+                  floating menu and &quot;Use here&quot; use these to match the site.</p>
+                <textarea id="provider-patterns" class="input textarea" rows="4" placeholder="*://example.com/*"
+                  aria-label="URL patterns"></textarea>
+              </div>
+              <div id="provider-modal-advanced-toggle-wrap" class="provider-modal-advanced-toggle-wrap">
+                <button type="button" id="provider-modal-advanced-btn"
+                  class="btn btn-ghost btn-with-icon provider-modal-advanced-btn" aria-expanded="false"
+                  aria-controls="provider-modal-advanced-section">
+                  <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3" />
+                      <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51 2 2 0 0 1 4 0 1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                    </svg></span>
+                  <span id="provider-modal-advanced-btn-text">Advanced</span>
+                </button>
+              </div>
+              <div id="provider-modal-advanced-section" class="provider-modal-advanced-section hidden" role="region"
+                aria-labelledby="provider-modal-advanced-btn-text">
+                <div class="form-field">
+                  <label id="provider-selector-label" class="label" for="provider-selector">Chat input selector</label>
+                  <p id="provider-selector-hint" class="hint hint-inline">CSS selector for the chat input (e.g. <code>#prompt-textarea</code> or
+                    <code>textarea[data-testid="chat-input"]</code>).</p>
+                  <input type="text" id="provider-selector" class="input" placeholder="textarea, #prompt-textarea"
+                    aria-label="Element selector" />
+                </div>
+                <div id="provider-prompt-iframe-fields" class="form-field provider-prompt-iframe-fields" hidden>
+                  <label class="toggle-label" for="provider-iframe-enabled">
+                    <input type="checkbox" id="provider-iframe-enabled" aria-describedby="provider-iframe-enabled-desc" />
+                    <span class="toggle-label-text">Iframe embed (composer)</span>
+                  </label>
+                  <p id="provider-iframe-enabled-desc" class="hint hint-inline">When the chat UI loads in an iframe on another
+                    URL, enable this and list those iframe URLs. The floating menu stays on the parent page only (no duplicate
+                    FAB inside the embed). Top-level visits to the iframe URL still show the menu.</p>
+                  <label class="label" for="provider-iframe-patterns">Iframe URL patterns</label>
+                  <textarea id="provider-iframe-patterns" class="input textarea" rows="3"
+                    placeholder="https://composer.example.com/*" aria-label="Iframe URL patterns"></textarea>
+                  <p class="hint hint-inline">One pattern per line; same wildcard rules as URL patterns above (e.g.
+                    <code>https://composer.example.com/*</code>).</p>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="label" for="provider-icon-url">Icon URL (light) <span
+                    class="label-optional">(optional)</span></label>
+                <input type="url" id="provider-icon-url" class="input" placeholder="https://example.com/favicon.ico"
+                  aria-label="Icon URL for light mode" />
+              </div>
+              <div class="form-field">
+                <label class="label" for="provider-icon-file">Or choose local image (light) <span
+                    class="label-optional">(optional)</span></label>
+                <div class="provider-icon-local-row">
+                  <input type="file" id="provider-icon-file" class="input provider-icon-file" accept="image/*"
+                    aria-label="Choose local icon image for light mode" />
+                  <span id="provider-icon-preview-wrap" class="provider-icon-preview-wrap" hidden>
+                    <img id="provider-icon-preview" class="provider-icon-preview" src="" alt="" />
+                    <button type="button" id="provider-icon-clear" class="btn btn-ghost btn-sm provider-icon-clear"
+                      aria-label="Clear local light icon">Clear</button>
+                  </span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="label" for="provider-icon-dark-url">Icon URL (dark) <span
+                    class="label-optional">(optional)</span></label>
+                <input type="url" id="provider-icon-dark-url" class="input" placeholder="https://example.com/favicon-dark.ico"
+                  aria-label="Icon URL for dark mode" />
+                <p class="hint hint-inline">If set, the floating menu uses this icon in dark theme; otherwise the light icon is used for both.</p>
+              </div>
+              <div class="form-field">
+                <label class="label" for="provider-icon-dark-file">Or choose local image (dark) <span
+                    class="label-optional">(optional)</span></label>
+                <div class="provider-icon-local-row">
+                  <input type="file" id="provider-icon-dark-file" class="input provider-icon-file" accept="image/*"
+                    aria-label="Choose local icon image for dark mode" />
+                  <span id="provider-icon-dark-preview-wrap" class="provider-icon-preview-wrap" hidden>
+                    <img id="provider-icon-dark-preview" class="provider-icon-preview" src="" alt="" />
+                    <button type="button" id="provider-icon-dark-clear" class="btn btn-ghost btn-sm provider-icon-clear"
+                      aria-label="Clear local dark icon">Clear</button>
+                  </span>
+                </div>
+              </div>
+              <div class="modal-provider-actions">
+                <button type="button" id="provider-modal-cancel" class="btn btn-ghost">Cancel</button>
+                <button type="submit" id="provider-modal-save" class="btn btn-primary">Save</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- SharePoint Lists -->
+      <section id="panel-sharepoint" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-sharepoint">
+        <div class="section">
+          <p class="hint">Here you add lists, set URL prefixes, and map SharePoint columns — no need to turn on
+            <strong>Save to library</strong> first. When you are ready, use <strong>Display → SharePoint menu display</strong>
+            to <strong>Assign lists</strong> and <strong>Enable</strong> so Save appears on site. Save only shows on list
+            views whose URL matches a prefix on an <strong>assigned</strong> list; the <strong>longest</strong> matching
+            prefix wins when several configs apply.</p>
+        </div>
+        <div class="section sharepoint-settings" id="sharepoint-settings">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16" />
+                <path d="M4 12h16" />
+                <path d="M4 18h16" />
+              </svg></span>
+            Configured lists
+          </h2>
+          <div class="providers-actions">
+            <button type="button" id="btn-add-sharepoint-list" class="btn btn-pm-primary btn-with-icon"
+              title="Add a new list configuration">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg></span>
+              Add list
+            </button>
+          </div>
+          <ul id="sharepoint-lists-list" class="providers-list sharepoint-lists-list" role="list"
+            aria-label="SharePoint list configurations"></ul>
+          <p id="sharepoint-lists-empty" class="hint prompt-mgmt-empty" hidden>No lists yet. Add one above.</p>
+        </div>
+
+        <dialog id="modal-sharepoint-list" class="modal modal-provider" aria-labelledby="modal-sharepoint-list-title">
+          <div class="modal-provider-content">
+            <div class="modal-provider-header">
+              <h2 id="modal-sharepoint-list-title" class="section-title">List</h2>
+              <button type="button" class="btn btn-ghost btn-icon-only modal-sharepoint-list-close"
+                aria-label="Close">×</button>
+            </div>
+            <form id="form-sharepoint-list" class="form-provider">
+              <input type="hidden" id="spl-id" />
+              <div class="form-field">
+                <label class="label" for="spl-name">Name <span class="label-optional">(optional)</span></label>
+                <input type="text" id="spl-name" class="input" maxlength="200" placeholder="e.g. Prompt Library"
+                  aria-label="List display name" />
+              </div>
+              <div class="form-field">
+                <label class="label" for="spl-patterns">List URL prefixes</label>
+                <p class="hint hint-inline">One prefix or full <code>AllItems.aspx</code> URL per line (required). Save to
+                  library only runs when the page URL matches a prefix here and this list is assigned under Display.</p>
+                <textarea id="spl-patterns" class="input textarea" rows="5"
+                  placeholder="https://contoso.sharepoint.com/sites/.../Lists/MyList/AllItems.aspx"
+                  aria-label="URL prefixes"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="label" for="spl-col-title">Title column</label>
+                <input type="text" id="spl-col-title" class="input" placeholder="field-LinkTitle" />
+              </div>
+              <div class="form-field">
+                <label class="label" for="spl-col-description">Description column</label>
+                <input type="text" id="spl-col-description" class="input" placeholder="field-Description" />
+              </div>
+              <div class="form-field">
+                <label class="label" for="spl-col-content">Prompt text column</label>
+                <input type="text" id="spl-col-content" class="input" placeholder="field-Prompt" />
+              </div>
+              <div class="form-field">
+                <label class="label" for="spl-col-tags">Tag columns <span class="label-optional">(optional)</span></label>
+                <textarea id="spl-col-tags" class="input textarea textarea-desc" rows="4"
+                  placeholder="field-Tags&#10;field-Category" title="One field-* internal name per line"></textarea>
+              </div>
+              <div class="modal-provider-actions">
+                <button type="button" id="spl-modal-cancel" class="btn btn-ghost">Cancel</button>
+                <button type="submit" id="spl-modal-save" class="btn btn-primary">Save</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- FAQ -->
+      <section id="panel-faq" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-faq">
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg></span>
+            User guide
+          </h2>
+          <div id="faq-guide-wrap" class="faq-guide-wrap">
+            <p id="faq-guide-loading" class="hint" aria-live="polite">Loading…</p>
+            <nav id="faq-guide-toc" class="faq-guide-toc" aria-label="Table of contents" hidden></nav>
+            <div id="faq-guide-body" class="faq-guide-body" hidden>
+              <div id="faq-guide-content" class="faq-guide-content prose"></div>
+            </div>
+            <p id="faq-guide-error" class="hint hint-error" hidden aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="panel-about" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-about">
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg></span>
+            AI Codex
+          </h2>
+          <p class="hint">A browser extension that lets you save, organise, and reuse your favourite prompts and skills. Build a
+            personal library of prompts and reusable skills, then open them quickly from the extension popup—in list or card view—so you can
+            copy, edit, or use them wherever you work.</p>
+          <p class="hint">Use the options here to manage prompts, skills, and tags, choose your theme and display preferences,
+            and back up or restore your data.</p>
+        </div>
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></span>
+            Developer
+          </h2>
+          <p class="hint" style="margin-bottom: 0;">Adam Stone</p>
+        </div>
+        <div class="section">
+          <h2 class="section-title section-title-with-icon">
+            <span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v6" />
+                <path d="M15 5h-6" />
+                <rect x="5" y="8" width="14" height="12" rx="2" />
+                <path d="M9 12h6" />
+                <path d="M9 16h4" />
+              </svg></span>
+            Version
+          </h2>
+          <p id="about-version" class="hint" style="margin-bottom: 0;">v0.2.0</p>
+        </div>
+      </section>
+
+      <div id="actions-footer" class="actions actions-footer" hidden>
+        <button type="button" id="save" class="btn btn-primary" title="Save settings on this tab">Save</button>
+        <span id="status" class="status" aria-live="polite"></span>
+      </div>
+    </main>
+
+    <dialog id="modal-version-history" class="modal modal-version-history"
+      aria-labelledby="modal-version-history-title">
+      <div class="modal-version-history-content">
+        <div class="modal-version-history-header">
+          <h2 id="modal-version-history-title" class="modal-version-history-title">Version history</h2>
+          <button type="button" class="btn btn-ghost btn-icon-only modal-version-history-close"
+            aria-label="Close">×</button>
+        </div>
+        <div class="modal-version-history-body">
+          <nav class="modal-version-history-sidebar" aria-label="Versions">
+            <p class="hint modal-version-history-sidebar-hint">Select a version to view or compare. Click Restore to
+              revert to that version.</p>
+            <ul id="version-history-list" class="version-history-list" role="list"></ul>
+          </nav>
+          <div class="modal-version-history-main">
+            <div id="version-history-view-tabs" class="modal-version-history-view-tabs" role="tablist"
+              aria-label="View or compare">
+              <button type="button" class="btn btn-ghost version-view-tab active" data-view="single" role="tab"
+                aria-selected="true" aria-controls="version-history-single-view">View</button>
+              <button type="button" class="btn btn-ghost version-view-tab" data-view="diff" role="tab"
+                aria-selected="false" aria-controls="version-history-diff-view">Compare</button>
+            </div>
+            <div id="version-history-single-view" class="version-history-single-view">
+              <div class="version-history-meta" id="version-history-meta"></div>
+              <div id="version-history-fields" class="version-history-fields"
+                aria-label="Title, description, and tags"></div>
+              <pre id="version-history-content" class="version-history-content" role="document"></pre>
+            </div>
+            <div id="version-history-diff-view" class="version-history-diff-view" hidden>
+              <div class="version-history-diff-selectors">
+                <label class="label">From <select id="version-diff-from" class="input version-diff-select"
+                    aria-label="Older version"></select></label>
+                <label class="label">To <select id="version-diff-to" class="input version-diff-select"
+                    aria-label="Newer version"></select></label>
+              </div>
+              <div id="version-history-diff-output" class="version-history-diff-output" role="document"></div>
+            </div>
+            <div class="modal-version-history-actions">
+              <button type="button" id="version-history-restore-btn" class="btn btn-primary" disabled
+                title="Restore this version">Restore this version</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-confirm" class="modal-confirm" aria-labelledby="modal-confirm-title"
+      aria-describedby="modal-confirm-desc">
+      <div class="modal-confirm-content">
+        <h2 id="modal-confirm-title" class="modal-confirm-title"></h2>
+        <p id="modal-confirm-desc" class="modal-confirm-message"></p>
+        <div class="modal-confirm-actions">
+          <button type="button" id="modal-confirm-cancel" class="btn btn-ghost" title="Cancel">Cancel</button>
+          <button type="button" id="modal-confirm-ok" class="btn btn-primary" title="Confirm">OK</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-export-select" class="modal-export-select" aria-labelledby="modal-export-select-title">
+      <div class="modal-export-select-content">
+        <h2 id="modal-export-select-title" class="modal-export-select-title">Export</h2>
+        <p id="modal-export-select-hint" class="hint modal-export-select-hint">Select items to include, then export.</p>
+        <div class="export-select-toolbar">
+          <input type="search" id="modal-export-select-search" class="input export-select-search"
+            placeholder="Filter by title…" aria-label="Filter export list" autocomplete="off" />
+          <div class="export-select-toolbar-buttons">
+            <button type="button" id="modal-export-select-all" class="btn btn-ghost btn-sm">Select all</button>
+            <button type="button" id="modal-export-select-none" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+        </div>
+        <div id="modal-export-select-list" class="export-select-list" role="group" aria-label="Items to export"></div>
+        <p id="modal-export-select-count" class="hint export-select-count" aria-live="polite"></p>
+        <div class="modal-export-select-actions">
+          <button type="button" id="modal-export-select-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="button" id="modal-export-select-confirm" class="btn btn-primary">Export</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-add-item-choice" class="modal-add-item-choice" aria-labelledby="modal-add-item-choice-title">
+      <div class="modal-add-item-choice-content">
+        <h2 id="modal-add-item-choice-title" class="modal-add-item-choice-title">Add item</h2>
+        <p class="hint modal-add-item-choice-hint">Add a new prompt or skill?</p>
+        <div class="modal-add-item-choice-actions">
+          <button type="button" id="modal-add-item-skill-btn" class="btn btn-ghost">Skill</button>
+          <button type="button" id="modal-add-item-prompt-btn" class="btn btn-primary">Prompt</button>
+        </div>
+        <div class="modal-add-item-choice-footer">
+          <button type="button" id="modal-add-item-cancel-btn" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-custom-theme" class="modal-custom-theme" aria-labelledby="modal-custom-theme-title">
+      <div class="modal-custom-theme-content">
+        <h2 id="modal-custom-theme-title" class="section-title">Custom theme</h2>
+        <p class="hint">Set colours and tokens. Apply to both variants or configure light/dark separately.</p>
+        <fieldset class="custom-theme-apply-fieldset">
+          <legend class="label">Apply to</legend>
+          <label class="radio-label"><input type="radio" name="custom-theme-apply" value="both" checked> Both (light
+            &amp; dark)</label>
+          <label class="radio-label"><input type="radio" name="custom-theme-apply" value="light"> Light only</label>
+          <label class="radio-label"><input type="radio" name="custom-theme-apply" value="dark"> Dark only</label>
+        </fieldset>
+        <div id="custom-theme-vars" class="custom-theme-vars"></div>
+        <div class="modal-custom-theme-actions">
+          <button type="button" id="modal-custom-theme-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="button" id="modal-custom-theme-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script>
+(function () {
+  function showPanel(id) {
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+      p.classList.toggle('hidden', p.id !== id);
+    });
+    document.querySelectorAll('nav.tabs .tab[data-panel]').forEach(function (t) {
+      var on = t.getAttribute('data-panel') === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('nav.tabs .tab[data-panel]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showPanel(btn.getAttribute('data-panel'));
+    });
+  });
+  var params = new URLSearchParams(location.search);
+  var panel = params.get('panel');
+  if (panel) showPanel(panel);
+  if (params.get('advanced') === '1') {
+    var pd = document.getElementById('panel-display');
+    if (pd) {
+      pd.classList.add('panel-display--advanced');
+      pd.classList.remove('panel-display--basic');
+    }
+    var advBtn = document.getElementById('display-config-advanced');
+    var basBtn = document.getElementById('display-config-basic');
+    if (advBtn) {
+      advBtn.setAttribute('aria-pressed', 'true');
+      advBtn.classList.add('active');
+    }
+    if (basBtn) {
+      basBtn.setAttribute('aria-pressed', 'false');
+      basBtn.classList.remove('active');
+    }
+  }
+  var scrollId = params.get('scroll');
+  if (scrollId) {
+    setTimeout(function () {
+      var el = document.getElementById(scrollId);
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }, 150);
+  }
+})();
+</script>
+</body>
+
+</html>

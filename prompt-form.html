@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add prompt – AI Codex</title>
+  <link rel="stylesheet" href="prompt-form.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-brand">
+        <span class="header-logo-wrap">
+          <img src="icons/icon48.png" alt="" class="header-logo header-logo-light" width="28" height="28" />
+          <img src="icons/icon48_dm.png" alt="" class="header-logo header-logo-dark" width="28" height="28" />
+        </span>
+        <span class="header-app-name">AI Codex</span>
+      </div>
+      <div class="title-row">
+        <h1 id="form-title" class="title">Add prompt</h1>
+        <button type="button" id="btn-expand-form" class="btn btn-ghost btn-sm btn-with-icon btn-header-action" title="Open expanded form" aria-label="Open expanded form">
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>
+          Expand
+        </button>
+      </div>
+      <p class="subtitle">AI Codex</p>
+      <p id="form-last-updated" class="form-last-updated hint" hidden aria-live="polite">Last updated: <span id="form-last-updated-date"></span></p>
+    </header>
+
+    <div id="type-chooser" class="form type-chooser" hidden>
+      <p class="type-chooser-text">Add a new prompt or skill?</p>
+      <div class="type-chooser-actions">
+        <button type="button" id="choose-type-skill" class="btn btn-ghost">Skill</button>
+        <button type="button" id="choose-type-prompt" class="btn btn-primary">Prompt</button>
+      </div>
+    </div>
+
+    <form id="form-prompt" class="form">
+      <input type="hidden" id="form-id" />
+      <div class="form-body">
+        <div class="form-field">
+          <label class="label" for="form-input-title" id="form-title-label">Title</label>
+          <input type="text" id="form-input-title" class="input" required maxlength="500" placeholder="Prompt name" />
+        </div>
+        <div class="form-field">
+          <label class="label" for="form-input-description" id="form-description-label">Description</label>
+          <textarea id="form-input-description" class="input textarea textarea-desc" maxlength="500" placeholder="Description (optional)" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+          <span class="label">Tags</span>
+          <p class="hint hint-inline">Click a tag to add or remove it from this prompt.</p>
+          <div id="form-tags-container" class="tag-selection-container" role="group" aria-label="Tags"></div>
+          <div class="tag-selection-new">
+            <input type="text" id="form-tag-new" class="input input-inline" placeholder="New tag name" aria-label="New tag name" />
+            <button type="button" id="form-tag-add" class="btn btn-ghost btn-sm">Add</button>
+          </div>
+        </div>
+        <div class="form-field" id="form-skills-field">
+          <span class="label">Skills</span>
+          <p class="hint hint-inline">Attach one or more skills to include with this prompt when copying or using it.</p>
+          <div id="form-skills-container" class="tag-selection-container" role="group" aria-label="Skills"></div>
+        </div>
+        <div id="paste-clipboard-wrap" class="form-field paste-clipboard-wrap" hidden>
+          <p class="paste-clipboard-hint">Content didn’t paste? <button type="button" id="paste-clipboard-btn" class="btn btn-ghost btn-sm btn-with-icon paste-clipboard-btn"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span>Paste from clipboard</button></p>
+        </div>
+        <div class="form-field">
+          <div class="label-row label-row-with-action">
+            <label class="label" for="form-input-content" id="form-content-label">Prompt text</label>
+            <button type="button" id="btn-insert-variable" class="btn btn-ghost btn-sm btn-with-icon" title="Wrap selection with {{ }} or insert {{variableName}} at cursor">
+              <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+              Insert variable
+            </button>
+          </div>
+          <p class="hint hint-inline form-variable-hint">Use <code>{{variableName}}</code> for placeholders filled when inserting this prompt. How values are collected (popup vs auto-focus) is set under <strong>Display → Advanced → Variable Usage</strong>.</p>
+          <textarea id="form-input-content" class="input textarea textarea-content" required placeholder="Paste or type prompt content… Use {{variableName}} for placeholders filled when inserting." rows="14"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="form-cancel" class="btn btn-ghost">Cancel</button>
+        <button type="submit" id="form-submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+
+    <div id="success-message" class="success-message" hidden>
+      <p id="success-text"></p>
+      <div class="success-actions">
+        <button type="button" id="success-done" class="btn btn-primary">Done</button>
+        <button type="button" id="success-add-another" class="btn btn-ghost">Add another</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="prompt-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Floating menu (mock) – screenshot</title>
+  <base href="/" />
+  <link rel="stylesheet" href="/popup.css" />
+  <style>
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%); font-family: system-ui, sans-serif; }
+    .mock-page { padding: 48px 24px; max-width: 560px; color: #334155; }
+    .mock-page h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    .mock-page p { line-height: 1.6; }
+    #plc-floating-root { position: fixed; right: 16px; bottom: 16px; z-index: 99999; font-size: 14px; }
+    .plc-fab-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .plc-fab { width: 40px; height: 40px; border-radius: 50%; border: none; background: #1976d2; color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 18px; }
+    .plc-panel { width: 320px; max-height: 320px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; display: flex; flex-direction: column; }
+    .plc-panel-h { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #0f172a; }
+    .plc-panel-body { padding: 8px; overflow-y: auto; flex: 1; }
+    .plc-row { padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px; }
+    .plc-toolbar { display: flex; gap: 6px; padding: 6px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    .plc-toolbar button { flex: 1; padding: 6px; font-size: 12px; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="mock-page">
+    <h1>Example page (mock)</h1>
+    <p>The floating menu appears on URLs you configure under <strong>Display</strong>. This static mock is for documentation screenshots only.</p>
+  </div>
+  <div id="plc-floating-root">
+    <div class="plc-fab-wrap">
+      <div class="plc-panel" aria-label="Floating prompt menu">
+        <div class="plc-toolbar">
+          <button type="button">+ Add</button>
+          <button type="button">Search</button>
+          <button type="button">⚙</button>
+        </div>
+        <div class="plc-panel-h">AI Codex</div>
+        <div class="plc-panel-body">
+          <div class="plc-row">Weekly status email</div>
+          <div class="plc-row">Code review checklist</div>
+          <div class="plc-row">Meeting notes template</div>
+        </div>
+      </div>
+      <button type="button" class="plc-fab" aria-label="Open prompts">✦</button>
+    </div>
+  </div>
+</body>
+</html>

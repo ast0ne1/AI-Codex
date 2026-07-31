@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context menu (mock) – screenshot</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f1f5f9;
+      font-family: system-ui, Segoe UI, sans-serif;
+      padding: 48px;
+    }
+    .scene { max-width: 520px; margin: 0 auto; }
+    .hint { color: #64748b; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+    .field {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+      color: #334155;
+    }
+    .menu-wrap { position: relative; margin-top: 16px; display: flex; justify-content: center; }
+    .menu {
+      min-width: 260px;
+      background: #fff;
+      border: 1px solid #c8c8c8;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      padding: 4px 0;
+      font-size: 13px;
+    }
+    .menu-item { padding: 8px 16px; color: #1a1a1a; cursor: default; }
+    .menu-item.sub { padding-left: 28px; font-weight: 500; }
+    .menu-item.hl { background: #e3f2fd; outline: 2px solid #1976d2; outline-offset: -2px; }
+    .menu-sep { height: 1px; background: #e5e5e5; margin: 4px 0; }
+    .menu-parent { font-weight: 600; padding: 8px 16px; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <p class="hint">
+      Mock of Chrome’s right-click menu when <strong>AI Codex</strong> context menus are enabled (editable field or page).
+      Highlighted rows illustrate <strong>Use prompt</strong> and <strong>Add new prompt</strong> sub-items.
+    </p>
+    <div class="field" contenteditable="true" spellcheck="false">Type or select text here, then right-click — in Chrome you’ll see the real extension menu.</div>
+    <div class="menu-wrap">
+      <div class="menu" role="menu">
+        <div class="menu-parent">📋 Use prompt</div>
+        <div class="menu-item sub hl">Insert at cursor + copy to clipboard</div>
+        <div class="menu-sep"></div>
+        <div class="menu-parent">➕ Add new prompt</div>
+        <div class="menu-item sub hl">Add from clipboard</div>
+        <div class="menu-item sub">Copy from selected</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item">Other Chrome menu items…</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ai-codex",
+  "version": "0.2.0",
+  "description": "AI Codex — Chrome extension to curate and reuse prompts and skills (Power Apps, Microsoft Lists, and more).",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.js",
+    "build:content": "node scripts/build-content.js",
+    "build:dist": "node scripts/copy-to-dist.js",
+    "build": "npm run build:content",
+    "docs:preview": "node scripts/build-doc-previews.mjs",
+    "docs:serve": "node scripts/serve-root.mjs",
+    "docs:copy-screenshots": "node scripts/copy-cursor-screenshots.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "sharp": "^0.33.5",
+    "xlsx": "^0.18.5"
+  }
+}
